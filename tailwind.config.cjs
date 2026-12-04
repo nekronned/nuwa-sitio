@@ -21,7 +21,13 @@ module.exports = {
         sans: ['Montserrat', 'system-ui', 'sans-serif'],
         impacto: ['"Climate Crisis"', 'Lexend', 'sans-serif'],
       },
-      borderRadius: { blob: '42% 58% 63% 37% / 41% 44% 56% 59%' },
+      borderRadius: {
+        blob: '42% 58% 63% 37% / 41% 44% 56% 59%',
+        // Formas de piedra: contornos suaves e irregulares inspirados en las piedras apiladas del manual
+        piedra: '62% 38% 54% 46% / 55% 45% 55% 45%',
+        'piedra-2': '45% 55% 40% 60% / 60% 50% 50% 40%',
+        'piedra-3': '55% 45% 60% 40% / 45% 60% 40% 55%',
+      },
       keyframes: {
         blob: {
           '0%,100%': { borderRadius: '42% 58% 63% 37% / 41% 44% 56% 59%' },
@@ -34,6 +40,8 @@ module.exports = {
         trazo: { from: { strokeDashoffset: '1' }, to: { strokeDashoffset: '0' } },
         latido: { '0%': { boxShadow: '0 0 0 0 rgba(173,94,80,.45)' }, '70%': { boxShadow: '0 0 0 16px rgba(173,94,80,0)' }, '100%': { boxShadow: '0 0 0 0 rgba(173,94,80,0)' } },
         girar: { to: { transform: 'rotate(360deg)' } },
+        balanceo: { '0%,100%': { transform: 'rotate(-2deg) translateY(0)' }, '50%': { transform: 'rotate(2deg) translateY(-6px)' } },
+        ola: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
       },
       animation: {
         blob: 'blob 14s ease-in-out infinite',
@@ -44,6 +52,8 @@ module.exports = {
         trazo: 'trazo 2.8s ease-out forwards',
         latido: 'latido 2.4s ease-out infinite',
         girar: 'girar 40s linear infinite',
+        balanceo: 'balanceo 8s ease-in-out infinite',
+        ola: 'ola 18s linear infinite',
       },
     },
   },

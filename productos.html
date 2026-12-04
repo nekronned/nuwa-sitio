@@ -62,14 +62,14 @@
     <section class="relative overflow-hidden pb-10 pt-32 lg:pt-40">
       <img src="/assets/img/recursos/hoja-1.png" alt="" aria-hidden="true" class="pointer-events-none absolute right-6 top-24 hidden h-64 w-auto animate-mecer opacity-50 md:block">
       <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <p data-reveal class="font-titulo text-xs uppercase tracking-[.3em] text-terracota opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">Portafolio</p>
-        <h1 data-reveal class="mt-5 max-w-3xl font-titulo text-4xl font-light leading-tight sm:text-6xl opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">Productos elegidos <span class="text-terracota">con criterio</span></h1>
-        <p data-reveal class="mt-6 max-w-2xl text-lg text-verde/75 opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">Cada ficha muestra ingredientes completos, certificaciones, puntaje INCI y alertas honestas. Si tienes dudas, escríbenos.</p>
+        <p data-reveal class="font-sans text-xs font-medium uppercase tracking-[.3em] text-terracota opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">_Portafolio</p>
+        <h1 data-reveal class="opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0 mt-5"><span class="block font-impacto text-[2.4rem] leading-none sm:text-6xl text-terracota">Productos</span><span class="mt-3 block font-sans text-base font-light uppercase tracking-[.28em] sm:text-2xl text-verde">elegidos con criterio</span></h1>
+        <p data-reveal class="mt-6 max-w-2xl text-lg text-verde/75 opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">Cada ficha muestra ingredientes, certificaciones y alertas honestas. Todos llevan el sello Nuwa de producto libre de disruptores.</p>
       </div>
     </section>
 
     <section class="mx-auto max-w-7xl px-5 pb-24 lg:px-8">
-      <div class="sticky top-[60px] z-20 -mx-5 flex flex-col gap-4 bg-marfil/90 px-5 py-4 backdrop-blur-md md:flex-row md:items-center md:justify-between lg:-mx-8 lg:px-8">
+      <div class="sticky top-[60px] z-20 -mx-5 flex flex-col gap-4 bg-marfil/90 px-5 py-4 backdrop-blur-md lg:-mx-8 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <div id="filtros" class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label="Filtrar por categoría"></div>
         <label class="relative block md:w-72">
           <span class="sr-only">Buscar productos</span>
@@ -78,7 +78,7 @@
         </label>
       </div>
       <p id="contador" class="mt-6 text-sm text-verde/60" aria-live="polite"></p>
-      <div id="rejilla" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+      <div id="rejilla" class="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
       <div id="vacio" hidden class="py-24 text-center">
         <img src="/assets/img/recursos/piedras.png" alt="" class="mx-auto h-28 w-auto opacity-70">
         <p class="mt-6 font-titulo text-xl">No encontramos productos con esa búsqueda.</p>
@@ -87,23 +87,29 @@
     </section>
 
   <template id="plantilla-filtro">
-    <button type="button" aria-pressed="false" class="shrink-0 rounded-full border border-verde/15 px-5 py-2.5 text-sm text-verde/80 transition duration-300 hover:border-terracota hover:text-terracota pressed:border-verde pressed:bg-verde pressed:text-marfil"><span data-campo="nombre"></span></button>
+    <button type="button" aria-pressed="false" class="group flex shrink-0 items-center gap-2 rounded-piedra border border-verde/15 py-2 pl-2 pr-5 text-sm text-verde/80 transition-all duration-500 hover:rounded-piedra-2 hover:border-terracota hover:text-terracota pressed:rounded-piedra-2 pressed:border-verde pressed:bg-verde pressed:text-marfil"><span class="grid h-8 w-8 place-items-center rounded-full bg-marfil"><img data-src="icono" alt="" class="h-6 w-6 object-contain transition-transform duration-500 group-hover:-rotate-12"></span><span data-campo="nombre"></span></button>
   </template>
 
   <template id="plantilla-tarjeta">
-    <a data-href="url" data-reveal class="group flex flex-col rounded-[2rem] bg-crema p-4 opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-25px_rgba(59,81,76,.55)]">
-      <div class="relative mb-5 grid aspect-square place-items-center overflow-hidden rounded-[1.6rem] bg-marfil group-data-[color=salvia]:bg-salvia/35 group-data-[color=verde]:bg-verde/15 group-data-[color=terracota]:bg-arcilla/35 group-data-[color=rosa]:bg-arcilla/20 group-data-[color=arena]:bg-tierra/25">
-        <span aria-hidden="true" class="absolute inset-[14%] animate-blob bg-crema/70"></span>
-        <img data-src="imagen" data-alt="alt" loading="lazy" class="absolute inset-[11%] h-[78%] w-[78%] object-contain drop-shadow-[0_14px_18px_rgba(59,81,76,.18)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105">
-        <span data-ninos hidden class="absolute left-3 top-3 rounded-full bg-crema px-3 py-1 font-titulo text-[11px] uppercase tracking-widest text-terracota">Para niños</span>
-        <span class="absolute right-3 top-3 rounded-full bg-crema/90 px-3 py-1 font-titulo text-[11px] text-verde" title="Puntaje INCI sobre 20">INCI <b data-campo="inci" class="font-semibold"></b>/20</span>
+    <a data-href="url" data-reveal class="group relative flex flex-col opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">
+      <div class="relative aspect-[4/5]">
+        <span aria-hidden="true" class="absolute inset-x-[4%] bottom-[2%] top-[16%] rounded-piedra bg-crema transition-all duration-700 ease-out group-hover:rotate-[-4deg] group-hover:rounded-piedra-2 group-data-[color=salvia]:bg-salvia/35 group-data-[color=verde]:bg-verde/15 group-data-[color=terracota]:bg-arcilla/40 group-data-[color=rosa]:bg-arcilla/25 group-data-[color=arena]:bg-tierra/30"></span>
+        <span aria-hidden="true" class="absolute right-[6%] top-[4%] h-[26%] w-[30%] rounded-piedra-3 bg-marfil/80 shadow-[inset_0_-6px_12px_rgba(174,136,106,.18)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-12"></span>
+        <img data-src="imagen" data-alt="alt" loading="lazy" class="absolute inset-x-[12%] bottom-[8%] top-[10%] h-[82%] w-[76%] object-contain drop-shadow-[0_18px_20px_rgba(59,81,76,.25)] transition duration-700 ease-out group-hover:-translate-y-3 group-hover:-rotate-3">
+        <div class="absolute inset-0 hidden flex-col items-center justify-center gap-3 text-tierra group-data-[foto=no]:flex">
+          <img src="/assets/img/recursos/piedras.png" alt="" class="h-24 w-auto animate-balanceo">
+          <span class="text-[11px] uppercase tracking-[.25em]">Foto pronto</span>
+        </div>
+        <img src="/assets/img/sellos/libre-disruptores-verde.png" alt="Producto libre de disruptores" title="Producto libre de disruptores" class="absolute bottom-[4%] left-[4%] h-9 w-9 transition-transform duration-500 group-hover:rotate-[20deg]">
+        <span data-ninos hidden class="absolute left-0 top-[18%] rounded-r-full bg-terracota py-1 pl-3 pr-4 text-[10px] font-medium uppercase tracking-[.2em] text-marfil">Para niños</span>
+        <span data-variantes hidden class="absolute bottom-[5%] right-[4%] rounded-full bg-marfil/90 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-verde">Varias opciones</span>
       </div>
-      <p data-campo="categoria" class="px-2 font-titulo text-[11px] uppercase tracking-[.25em] text-tierra"></p>
-      <h3 data-campo="nombre" class="mt-1.5 px-2 font-titulo text-lg font-normal leading-snug text-verde"></h3>
-      <p data-campo="frase" class="mt-1 px-2 text-sm text-verde/65"></p>
-      <div class="mt-auto flex items-center justify-between px-2 pt-5">
-        <span data-campo="precio" class="text-sm font-semibold text-terracota"></span>
-        <span class="grid h-10 w-10 place-items-center rounded-full border border-verde/20 text-verde transition-colors duration-300 group-hover:border-terracota group-hover:bg-terracota group-hover:text-marfil"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <p class="mt-4 font-sans text-[11px] font-medium uppercase tracking-[.25em] text-tierra">_<span data-campo="categoria"></span></p>
+      <h3 data-campo="nombre" class="mt-1.5 font-titulo text-lg font-normal leading-snug text-verde transition-colors group-hover:text-terracota"></h3>
+      <p data-campo="frase" class="mt-1 text-sm text-verde/65"></p>
+      <div class="mt-auto flex items-center justify-between pt-4">
+        <span data-campo="precio" class="font-logo text-xl text-terracota"></span>
+        <span class="grid h-11 w-11 place-items-center rounded-piedra border border-verde/20 text-verde transition-all duration-500 group-hover:rounded-piedra-2 group-hover:border-terracota group-hover:bg-terracota group-hover:text-marfil"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
   </template>
@@ -114,7 +120,7 @@
     <img src="/assets/img/recursos/hoja-2.png" alt="" class="pointer-events-none absolute -right-6 bottom-0 h-72 w-auto opacity-20 brightness-[2.2]">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-12 lg:px-8">
       <div class="md:col-span-4">
-        <img src="/assets/img/marca/logo-marfil.png" alt="Nuwa Bienestar" class="h-24 w-auto">
+        <img src="/assets/img/marca/logo-marfil.png" alt="Nuwa Equilibrio" class="h-24 w-auto">
         <p class="mt-6 max-w-xs text-sm leading-relaxed text-marfil/75">Seleccionamos productos de cuidado cotidiano con criterio científico, para que elegir bien sea simple.</p>
       </div>
       <div class="md:col-span-2">
@@ -151,7 +157,7 @@
     </div>
     <div class="border-t border-marfil/10">
       <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-marfil/55 sm:flex-row sm:justify-between lg:px-8">
-        <p>© <span data-anio></span> Nuwa Bienestar. Cuidarte con criterio.</p>
+        <p>© <span data-anio></span> Nuwa Equilibrio. Cuidarte con criterio.</p>
         <p>La información de este sitio es educativa y no reemplaza la consulta con un profesional de la salud.</p>
       </div>
     </div>

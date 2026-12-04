@@ -19,8 +19,16 @@ export function rellenar(raiz, datos) {
   }
 }
 
-export const formatoPrecio = (precio) =>
-  precio == null ? 'Consultar precio' : new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' }).format(precio);
+const pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
+
+export const formatoPrecio = (precio) => (precio == null ? 'Consultar precio' : pesos.format(precio));
+
+/** Precio para tarjetas: "Desde $30.000" si las variantes tienen precios distintos. */
+export function precioTarjeta(p) {
+  const precios = (p.opciones || []).flatMap((o) => o.valores.map((v) => v.precio)).filter((x) => x != null);
+  if (precios.length > 1 && new Set(precios).size > 1) return `Desde ${pesos.format(Math.min(...precios))}`;
+  return formatoPrecio(p.precio);
+}
 
 export const enlaceWhatsapp = (config, texto) =>
   `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(texto)}`;

@@ -66,77 +66,90 @@
       </nav>
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div class="lg:sticky lg:top-28 lg:self-start">
-          <div class="relative grid aspect-square place-items-center overflow-hidden rounded-[2.5rem] bg-crema group-data-[color=salvia]/ficha:bg-salvia/35 group-data-[color=verde]/ficha:bg-verde/15 group-data-[color=terracota]/ficha:bg-arcilla/35 group-data-[color=rosa]/ficha:bg-arcilla/20 group-data-[color=arena]/ficha:bg-tierra/25">
-            <span aria-hidden="true" class="absolute inset-[12%] animate-blob bg-crema/70"></span>
+          <div class="relative aspect-square">
+            <span aria-hidden="true" class="absolute inset-[10%_2%_0_4%] animate-balanceo rounded-piedra bg-crema group-data-[color=salvia]/ficha:bg-salvia/35 group-data-[color=verde]/ficha:bg-verde/15 group-data-[color=terracota]/ficha:bg-arcilla/40 group-data-[color=rosa]/ficha:bg-arcilla/25 group-data-[color=arena]/ficha:bg-tierra/30"></span>
+            <span aria-hidden="true" class="absolute right-[4%] top-0 h-[24%] w-[28%] animate-flotar-lento rounded-piedra-3 bg-marfil shadow-[inset_0_-8px_16px_rgba(174,136,106,.2)]"></span>
             <img id="imagen-principal" data-src="imagen" data-alt="alt" alt="" class="absolute inset-[12%] h-[76%] w-[76%] animate-flotar-lento object-contain drop-shadow-[0_25px_30px_rgba(59,81,76,.25)]">
-            <img src="/assets/img/recursos/hoja-2.png" alt="" aria-hidden="true" class="absolute bottom-4 right-6 h-28 w-auto animate-mecer opacity-60">
+            <div class="absolute inset-0 hidden flex-col items-center justify-center gap-4 text-tierra group-data-[foto=no]/ficha:flex">
+              <img src="/assets/img/recursos/piedras.png" alt="" class="h-40 w-auto animate-balanceo">
+              <span class="text-xs uppercase tracking-[.25em]">Foto pronto</span>
+            </div>
+            <img src="/assets/img/recursos/hoja-2.png" alt="" aria-hidden="true" class="absolute bottom-2 left-2 h-28 w-auto animate-mecer opacity-70">
           </div>
           <div id="miniaturas" class="mt-4 flex gap-3"></div>
         </div>
 
         <div>
-          <p data-campo="marca" class="font-titulo text-xs uppercase tracking-[.3em] text-terracota"></p>
+          <p class="font-sans text-xs font-medium uppercase tracking-[.3em] text-terracota">_<span data-campo="marca"></span></p>
           <h1 data-campo="nombre" class="mt-4 font-titulo text-3xl font-light leading-tight sm:text-5xl"></h1>
           <p data-campo="frase" class="mt-4 text-lg text-verde/70"></p>
-          <p data-campo="precio" class="mt-6 font-logo text-3xl text-terracota"></p>
+          <p id="precio" class="mt-6 font-logo text-4xl text-terracota" aria-live="polite"></p>
 
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a data-href="whatsapp" href="#" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 rounded-full bg-terracota px-7 py-3.5 text-sm font-medium text-marfil transition duration-300 hover:-translate-y-0.5 hover:bg-verde hover:shadow-[0_12px_30px_-12px_rgba(59,81,76,.6)]">Comprar por WhatsApp <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a href="/productos" class="inline-flex items-center gap-2 rounded-full border border-verde/30 px-7 py-3.5 text-sm font-medium text-verde transition duration-300 hover:-translate-y-0.5 hover:border-verde hover:bg-verde hover:text-marfil">Seguir mirando</a>
+          <div id="opciones" class="mt-8 space-y-6"></div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a id="comprar" href="#" target="_blank" rel="noopener" class="group/btn relative isolate inline-flex items-center gap-4 overflow-hidden rounded-full bg-terracota py-1.5 pl-7 pr-1.5 text-sm font-medium tracking-wide text-marfil transition-shadow duration-500 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[42%_58%_46%_54%] before:bg-verde before:transition-[top,transform] before:duration-700 before:ease-out hover:shadow-[0_16px_32px_-16px_rgba(59,81,76,.8)] hover:before:top-[-60%] hover:before:rotate-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Comprar por WhatsApp <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-marfil text-terracota transition duration-500 group-hover/btn:-rotate-45 group-hover/btn:text-verde"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            <a href="/productos" class="group/btn relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full border border-verde/25 px-7 py-[1.05rem] text-sm font-medium tracking-wide text-verde transition-colors duration-500 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[55%_45%_60%_40%] before:bg-arcilla/30 before:transition-[top] before:duration-700 before:ease-out hover:border-arcilla hover:before:top-[-60%]">Seguir mirando</a>
           </div>
 
-          <dl class="mt-10 grid gap-4 rounded-[2rem] bg-crema p-6 sm:grid-cols-2">
-            <div><dt class="text-xs uppercase tracking-widest text-verde/50">Formato</dt><dd data-campo="formato" class="mt-1 text-sm"></dd></div>
-            <div><dt class="text-xs uppercase tracking-widest text-verde/50">Aroma / sabor</dt><dd data-campo="aroma" class="mt-1 text-sm"></dd></div>
-            <div class="sm:col-span-2">
-              <dt class="flex items-center justify-between text-xs uppercase tracking-widest text-verde/50"><span>Puntaje INCI</span><span class="font-titulo text-base normal-case tracking-normal text-verde"><b data-campo="inci" class="font-semibold text-terracota"></b> / 20</span></dt>
+          <dl class="relative mt-10 grid gap-5 overflow-hidden rounded-[2.5rem_2.5rem_2.5rem_.75rem] bg-crema p-7 sm:grid-cols-2">
+            <div><dt class="text-[11px] uppercase tracking-[.25em] text-verde/50">Formato</dt><dd data-campo="formato" class="mt-1 text-sm"></dd></div>
+            <div><dt class="text-[11px] uppercase tracking-[.25em] text-verde/50">Aroma / sabor</dt><dd data-campo="aroma" class="mt-1 text-sm"></dd></div>
+            <div id="bloque-inci" class="sm:col-span-2">
+              <dt class="flex items-center justify-between text-[11px] uppercase tracking-[.25em] text-verde/50"><span>Puntaje INCI</span><span class="font-titulo text-base normal-case tracking-normal text-verde"><b data-campo="inci" class="font-semibold text-terracota"></b> / 20</span></dt>
               <dd class="mt-3 h-2 overflow-hidden rounded-full bg-verde/10"><span id="barra-inci" class="block h-full w-0 rounded-full bg-gradient-to-r from-arcilla to-terracota transition-[width] duration-[1500ms] ease-out group-[.is-revealed]/ficha:w-[var(--inci)]"></span></dd>
             </div>
           </dl>
 
-          <div class="mt-8">
-            <p class="text-xs uppercase tracking-widest text-verde/50">Sellos Nuwa</p>
-            <ul id="sellos" class="mt-3 flex flex-wrap gap-4"></ul>
+          <div class="mt-8 grid gap-6 sm:grid-cols-2">
+            <div id="sellos-producto-bloque">
+              <p class="text-[11px] uppercase tracking-[.25em] text-verde/50">Sello de producto</p>
+              <ul id="sellos-producto" class="mt-3 flex flex-wrap gap-3"></ul>
+            </div>
+            <div id="sellos-empresa-bloque">
+              <p class="text-[11px] uppercase tracking-[.25em] text-verde/50">Sellos de la empresa</p>
+              <ul id="sellos-empresa" class="mt-3 flex flex-wrap gap-3"></ul>
+            </div>
           </div>
 
           <div class="mt-10 border-t border-verde/15">
             
-            <details open class="group border-b border-verde/15 py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg [&::-webkit-details-marker]:hidden">
+            <details open  class="group border-b border-verde/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg transition-colors hover:text-terracota [&::-webkit-details-marker]:hidden">
                 Descripción
-                <span class="grid h-8 w-8 place-items-center rounded-full border border-verde/20 transition-transform duration-300 group-open:rotate-45">+</span>
+                <span class="grid h-9 w-9 place-items-center rounded-piedra border border-verde/20 text-terracota transition-all duration-500 group-open:rotate-45 group-open:rounded-piedra-2 group-open:bg-arcilla/25">+</span>
               </summary>
               <div class="pt-4 text-sm leading-relaxed text-verde/75"><p data-campo="descripcion"></p><ul id="resumen" class="mt-4 space-y-2"></ul></div>
             </details>
             
-            <details  class="group border-b border-verde/15 py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg [&::-webkit-details-marker]:hidden">
+            <details   class="group border-b border-verde/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg transition-colors hover:text-terracota [&::-webkit-details-marker]:hidden">
                 Modo de uso
-                <span class="grid h-8 w-8 place-items-center rounded-full border border-verde/20 transition-transform duration-300 group-open:rotate-45">+</span>
+                <span class="grid h-9 w-9 place-items-center rounded-piedra border border-verde/20 text-terracota transition-all duration-500 group-open:rotate-45 group-open:rounded-piedra-2 group-open:bg-arcilla/25">+</span>
               </summary>
               <div class="pt-4 text-sm leading-relaxed text-verde/75"><p data-campo="modoUso"></p></div>
             </details>
             
-            <details  class="group border-b border-verde/15 py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg [&::-webkit-details-marker]:hidden">
+            <details  id="acordeon-ingredientes" class="group border-b border-verde/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg transition-colors hover:text-terracota [&::-webkit-details-marker]:hidden">
                 Ingredientes
-                <span class="grid h-8 w-8 place-items-center rounded-full border border-verde/20 transition-transform duration-300 group-open:rotate-45">+</span>
+                <span class="grid h-9 w-9 place-items-center rounded-piedra border border-verde/20 text-terracota transition-all duration-500 group-open:rotate-45 group-open:rounded-piedra-2 group-open:bg-arcilla/25">+</span>
               </summary>
               <div class="pt-4 text-sm leading-relaxed text-verde/75"><p data-campo="ingredientes"></p></div>
             </details>
             
-            <details  class="group border-b border-verde/15 py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg [&::-webkit-details-marker]:hidden">
+            <details   class="group border-b border-verde/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg transition-colors hover:text-terracota [&::-webkit-details-marker]:hidden">
                 Certificaciones
-                <span class="grid h-8 w-8 place-items-center rounded-full border border-verde/20 transition-transform duration-300 group-open:rotate-45">+</span>
+                <span class="grid h-9 w-9 place-items-center rounded-piedra border border-verde/20 text-terracota transition-all duration-500 group-open:rotate-45 group-open:rounded-piedra-2 group-open:bg-arcilla/25">+</span>
               </summary>
               <div class="pt-4 text-sm leading-relaxed text-verde/75"><ul id="certificaciones" class="mb-4 flex flex-wrap gap-2"></ul><p data-campo="certificacionDetalle"></p></div>
             </details>
             
-            <details  class="group border-b border-verde/15 py-5">
-              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg [&::-webkit-details-marker]:hidden">
+            <details   class="group border-b border-verde/15 py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between font-titulo text-lg transition-colors hover:text-terracota [&::-webkit-details-marker]:hidden">
                 Ten en cuenta
-                <span class="grid h-8 w-8 place-items-center rounded-full border border-verde/20 transition-transform duration-300 group-open:rotate-45">+</span>
+                <span class="grid h-9 w-9 place-items-center rounded-piedra border border-verde/20 text-terracota transition-all duration-500 group-open:rotate-45 group-open:rounded-piedra-2 group-open:bg-arcilla/25">+</span>
               </summary>
               <div class="pt-4 text-sm leading-relaxed text-verde/75"><ul id="alertas" class="space-y-3"></ul></div>
             </details>
@@ -148,46 +161,64 @@
     <section id="no-encontrado" hidden class="mx-auto max-w-xl px-5 py-40 text-center">
       <img src="/assets/img/recursos/piedras.png" alt="" class="mx-auto h-32 w-auto">
       <h1 class="mt-8 font-titulo text-3xl font-light">No encontramos este producto</h1>
-      <a href="/productos" class="group mt-8 inline-flex items-center gap-2 rounded-full bg-terracota px-7 py-3.5 text-sm font-medium text-marfil transition duration-300 hover:-translate-y-0.5 hover:bg-verde hover:shadow-[0_12px_30px_-12px_rgba(59,81,76,.6)]">Ver todos los productos <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a href="/productos" class="mt-8 group/btn relative isolate inline-flex items-center gap-4 overflow-hidden rounded-full bg-terracota py-1.5 pl-7 pr-1.5 text-sm font-medium tracking-wide text-marfil transition-shadow duration-500 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[42%_58%_46%_54%] before:bg-verde before:transition-[top,transform] before:duration-700 before:ease-out hover:shadow-[0_16px_32px_-16px_rgba(59,81,76,.8)] hover:before:top-[-60%] hover:before:rotate-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Ver todos los productos <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-marfil text-terracota transition duration-500 group-hover/btn:-rotate-45 group-hover/btn:text-verde"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </section>
 
-    <section class="bg-crema py-20">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8">
-        <h2 class="font-titulo text-3xl font-light">También te puede interesar</h2>
-        <div id="relacionados" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"></div>
+    <section class="relative">
+      <svg aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" class="block h-10 w-full sm:h-16 fill-crema  "><path d="M0 90V52C160 18 330 8 520 30s330 52 520 34 300-50 400-44v118Z"/></svg>
+      <div class="bg-crema pb-20 pt-10">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <h2 data-reveal class="opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0 "><span class="block font-impacto text-[2.4rem] leading-none sm:text-6xl text-terracota">También</span><span class="mt-3 block font-sans text-base font-light uppercase tracking-[.28em] sm:text-2xl text-verde">te puede interesar</span></h2>
+          <div id="relacionados" class="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4"></div>
+        </div>
       </div>
     </section>
 
+  <template id="plantilla-opcion">
+    <fieldset>
+      <legend class="text-[11px] uppercase tracking-[.25em] text-verde/60" data-campo="nombre"></legend>
+      <div data-valores class="mt-3 flex flex-wrap gap-2"></div>
+    </fieldset>
+  </template>
+  <template id="plantilla-valor">
+    <button type="button" aria-pressed="false" class="rounded-piedra border border-verde/20 px-4 py-2 text-sm text-verde transition-all duration-500 hover:rounded-piedra-2 hover:border-terracota pressed:rounded-piedra-3 pressed:border-terracota pressed:bg-terracota pressed:text-marfil"><span data-campo="etiqueta"></span></button>
+  </template>
   <template id="plantilla-miniatura">
-    <button type="button" class="grid h-20 w-20 place-items-center rounded-2xl border-2 border-transparent bg-crema p-2 transition pressed:border-terracota"><img data-src="imagen" data-alt="alt" alt="" class="h-16 w-16 object-contain"></button>
+    <button type="button" class="grid h-20 w-20 place-items-center rounded-piedra border-2 border-transparent bg-crema p-2 transition-all duration-500 pressed:rounded-piedra-2 pressed:border-terracota"><img data-src="imagen" data-alt="alt" alt="" class="h-16 w-16 object-contain"></button>
   </template>
   <template id="plantilla-punto">
-    <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-terracota"></span><span data-campo="texto"></span></li>
+    <li class="flex gap-3"><span class="mt-1.5 h-2 w-2.5 shrink-0 rounded-piedra bg-terracota"></span><span data-campo="texto"></span></li>
   </template>
   <template id="plantilla-alerta">
-    <li class="flex gap-3 rounded-2xl bg-arcilla/15 p-4"><svg aria-hidden="true" viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0 fill-none stroke-terracota" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span data-campo="texto"></span></li>
+    <li class="flex gap-3 rounded-[1.5rem_1.5rem_1.5rem_.5rem] bg-arcilla/15 p-4"><svg aria-hidden="true" viewBox="0 0 24 24" class="mt-0.5 h-5 w-5 shrink-0 fill-none stroke-terracota" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><span data-campo="texto"></span></li>
   </template>
   <template id="plantilla-chip">
-    <li data-campo="texto" class="rounded-full border border-verde/20 px-3 py-1 text-xs text-verde"></li>
+    <li data-campo="texto" class="rounded-piedra border border-verde/20 px-3 py-1 text-xs text-verde"></li>
   </template>
   <template id="plantilla-sello">
-    <li class="group flex items-center gap-3 rounded-full bg-crema py-1.5 pl-1.5 pr-4"><img data-src="imagen" data-alt="alt" alt="" class="h-10 w-10 transition-transform duration-500 group-hover:rotate-12"><span data-campo="nombre" class="text-sm"></span></li>
+    <li class="group flex items-center gap-3 rounded-piedra bg-crema py-2 pl-2 pr-4 transition-all duration-500 hover:rounded-piedra-2"><img data-src="imagen" data-alt="alt" alt="" class="h-10 w-10 object-contain transition-transform duration-500 group-hover:rotate-12"><span data-campo="nombre" class="max-w-[12rem] text-xs leading-snug"></span></li>
   </template>
 
   <template id="plantilla-tarjeta">
-    <a data-href="url" data-reveal class="group flex flex-col rounded-[2rem] bg-crema p-4 opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0 hover:-translate-y-1.5 hover:shadow-[0_22px_45px_-25px_rgba(59,81,76,.55)]">
-      <div class="relative mb-5 grid aspect-square place-items-center overflow-hidden rounded-[1.6rem] bg-marfil group-data-[color=salvia]:bg-salvia/35 group-data-[color=verde]:bg-verde/15 group-data-[color=terracota]:bg-arcilla/35 group-data-[color=rosa]:bg-arcilla/20 group-data-[color=arena]:bg-tierra/25">
-        <span aria-hidden="true" class="absolute inset-[14%] animate-blob bg-crema/70"></span>
-        <img data-src="imagen" data-alt="alt" loading="lazy" class="absolute inset-[11%] h-[78%] w-[78%] object-contain drop-shadow-[0_14px_18px_rgba(59,81,76,.18)] transition-transform duration-500 group-hover:-rotate-3 group-hover:scale-105">
-        <span data-ninos hidden class="absolute left-3 top-3 rounded-full bg-crema px-3 py-1 font-titulo text-[11px] uppercase tracking-widest text-terracota">Para niños</span>
-        <span class="absolute right-3 top-3 rounded-full bg-crema/90 px-3 py-1 font-titulo text-[11px] text-verde" title="Puntaje INCI sobre 20">INCI <b data-campo="inci" class="font-semibold"></b>/20</span>
+    <a data-href="url" data-reveal class="group relative flex flex-col opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0">
+      <div class="relative aspect-[4/5]">
+        <span aria-hidden="true" class="absolute inset-x-[4%] bottom-[2%] top-[16%] rounded-piedra bg-crema transition-all duration-700 ease-out group-hover:rotate-[-4deg] group-hover:rounded-piedra-2 group-data-[color=salvia]:bg-salvia/35 group-data-[color=verde]:bg-verde/15 group-data-[color=terracota]:bg-arcilla/40 group-data-[color=rosa]:bg-arcilla/25 group-data-[color=arena]:bg-tierra/30"></span>
+        <span aria-hidden="true" class="absolute right-[6%] top-[4%] h-[26%] w-[30%] rounded-piedra-3 bg-marfil/80 shadow-[inset_0_-6px_12px_rgba(174,136,106,.18)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-12"></span>
+        <img data-src="imagen" data-alt="alt" loading="lazy" class="absolute inset-x-[12%] bottom-[8%] top-[10%] h-[82%] w-[76%] object-contain drop-shadow-[0_18px_20px_rgba(59,81,76,.25)] transition duration-700 ease-out group-hover:-translate-y-3 group-hover:-rotate-3">
+        <div class="absolute inset-0 hidden flex-col items-center justify-center gap-3 text-tierra group-data-[foto=no]:flex">
+          <img src="/assets/img/recursos/piedras.png" alt="" class="h-24 w-auto animate-balanceo">
+          <span class="text-[11px] uppercase tracking-[.25em]">Foto pronto</span>
+        </div>
+        <img src="/assets/img/sellos/libre-disruptores-verde.png" alt="Producto libre de disruptores" title="Producto libre de disruptores" class="absolute bottom-[4%] left-[4%] h-9 w-9 transition-transform duration-500 group-hover:rotate-[20deg]">
+        <span data-ninos hidden class="absolute left-0 top-[18%] rounded-r-full bg-terracota py-1 pl-3 pr-4 text-[10px] font-medium uppercase tracking-[.2em] text-marfil">Para niños</span>
+        <span data-variantes hidden class="absolute bottom-[5%] right-[4%] rounded-full bg-marfil/90 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-verde">Varias opciones</span>
       </div>
-      <p data-campo="categoria" class="px-2 font-titulo text-[11px] uppercase tracking-[.25em] text-tierra"></p>
-      <h3 data-campo="nombre" class="mt-1.5 px-2 font-titulo text-lg font-normal leading-snug text-verde"></h3>
-      <p data-campo="frase" class="mt-1 px-2 text-sm text-verde/65"></p>
-      <div class="mt-auto flex items-center justify-between px-2 pt-5">
-        <span data-campo="precio" class="text-sm font-semibold text-terracota"></span>
-        <span class="grid h-10 w-10 place-items-center rounded-full border border-verde/20 text-verde transition-colors duration-300 group-hover:border-terracota group-hover:bg-terracota group-hover:text-marfil"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <p class="mt-4 font-sans text-[11px] font-medium uppercase tracking-[.25em] text-tierra">_<span data-campo="categoria"></span></p>
+      <h3 data-campo="nombre" class="mt-1.5 font-titulo text-lg font-normal leading-snug text-verde transition-colors group-hover:text-terracota"></h3>
+      <p data-campo="frase" class="mt-1 text-sm text-verde/65"></p>
+      <div class="mt-auto flex items-center justify-between pt-4">
+        <span data-campo="precio" class="font-logo text-xl text-terracota"></span>
+        <span class="grid h-11 w-11 place-items-center rounded-piedra border border-verde/20 text-verde transition-all duration-500 group-hover:rounded-piedra-2 group-hover:border-terracota group-hover:bg-terracota group-hover:text-marfil"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </a>
   </template>
@@ -198,7 +229,7 @@
     <img src="/assets/img/recursos/hoja-2.png" alt="" class="pointer-events-none absolute -right-6 bottom-0 h-72 w-auto opacity-20 brightness-[2.2]">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-12 lg:px-8">
       <div class="md:col-span-4">
-        <img src="/assets/img/marca/logo-marfil.png" alt="Nuwa Bienestar" class="h-24 w-auto">
+        <img src="/assets/img/marca/logo-marfil.png" alt="Nuwa Equilibrio" class="h-24 w-auto">
         <p class="mt-6 max-w-xs text-sm leading-relaxed text-marfil/75">Seleccionamos productos de cuidado cotidiano con criterio científico, para que elegir bien sea simple.</p>
       </div>
       <div class="md:col-span-2">
@@ -235,7 +266,7 @@
     </div>
     <div class="border-t border-marfil/10">
       <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-marfil/55 sm:flex-row sm:justify-between lg:px-8">
-        <p>© <span data-anio></span> Nuwa Bienestar. Cuidarte con criterio.</p>
+        <p>© <span data-anio></span> Nuwa Equilibrio. Cuidarte con criterio.</p>
         <p>La información de este sitio es educativa y no reemplaza la consulta con un profesional de la salud.</p>
       </div>
     </div>
