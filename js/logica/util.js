@@ -23,11 +23,12 @@ const pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP
 
 export const formatoPrecio = (precio) => (precio == null ? 'Consultar precio' : pesos.format(precio));
 
-/** Precio para tarjetas: "Desde $30.000" si las variantes tienen precios distintos. */
-export function precioTarjeta(p) {
+/** Precio en partes para mostrarlo con formalidad: etiqueta ("Precio" o "Desde"), valor y si lleva "COP". */
+export function precioPartes(p) {
   const precios = (p.opciones || []).flatMap((o) => o.valores.map((v) => v.precio)).filter((x) => x != null);
-  if (precios.length > 1 && new Set(precios).size > 1) return `Desde ${pesos.format(Math.min(...precios))}`;
-  return formatoPrecio(p.precio);
+  if (precios.length > 1 && new Set(precios).size > 1) return { etiqueta: 'Desde', valor: pesos.format(Math.min(...precios)), moneda: true };
+  if (p.precio == null) return { etiqueta: 'Precio', valor: 'A consultar', moneda: false };
+  return { etiqueta: 'Precio', valor: pesos.format(p.precio), moneda: true };
 }
 
 export const enlaceWhatsapp = (config, texto) =>

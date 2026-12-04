@@ -22,6 +22,7 @@ const opciones = [
 for (const op of opciones) {
   const b = clonar('plantilla-filtro', { nombre: op.nombre, icono: op.icono });
   b.dataset.filtro = op.id;
+  b.dataset.cat = op.id;
   b.addEventListener('click', () => { estado.categoria = op.id; pintar(); });
   filtros.append(b);
 }

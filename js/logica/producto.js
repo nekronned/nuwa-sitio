@@ -34,6 +34,8 @@ if (!datos) {
     urlCategoria: `/productos?categoria=${p.categoria}`,
   });
   ficha.dataset.color = p.color;
+  ficha.dataset.cat = p.categoria;
+  $('etiqueta-categoria').textContent = nombreCategoria(categorias, p.categoria);
   ficha.dataset.foto = p.imagenes.length ? 'si' : 'no';
 
   // Bloques opcionales
@@ -78,7 +80,9 @@ if (!datos) {
 
   function actualizarCompra() {
     const conPrecio = Object.values(eleccion).find((v) => v.precio != null);
-    $('precio').textContent = formatoPrecio(conPrecio ? conPrecio.precio : p.precio);
+    const valor = conPrecio ? conPrecio.precio : p.precio;
+    $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor);
+    $('moneda').hidden = valor == null;
     const detalle = Object.entries(eleccion).map(([k, v]) => `${k.toLowerCase()}: ${v.etiqueta}`).join(', ');
     const texto = `${config.mensajeWhatsapp}${p.nombre}${detalle ? ` (${detalle})` : ` (${p.formato})`}.`;
     $('comprar').href = enlaceWhatsapp(config, texto);

@@ -11,6 +11,7 @@ const { productos, categorias } = await obtenerCatalogo();
 categorias.forEach((c, i) => {
   const total = productos.filter((p) => p.categoria === c.id).length;
   const nodo = clonar('plantilla-acceso', { nombre: c.nombre, total: `${total} ${total === 1 ? 'producto' : 'productos'}`, url: `/productos?categoria=${c.id}`, icono: c.icono });
+  nodo.dataset.cat = c.id;
   nodo.style.transitionDelay = `${i * 80}ms`;
   accesos.append(nodo);
 });

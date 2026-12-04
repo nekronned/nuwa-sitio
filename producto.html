@@ -80,10 +80,16 @@
         </div>
 
         <div>
-          <p class="font-sans text-xs font-medium uppercase tracking-[.3em] text-terracota">_<span data-campo="marca"></span></p>
-          <h1 data-campo="nombre" class="mt-4 font-titulo text-3xl font-light leading-tight sm:text-5xl"></h1>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[10px] font-semibold uppercase tracking-[.18em] group-data-[cat=dental]/ficha:bg-salvia/35 group-data-[cat=cuerpo]/ficha:bg-arcilla/30 group-data-[cat=manos]/ficha:bg-tierra/30 group-data-[cat=labios]/ficha:bg-terracota/15 group-data-[cat=solar]/ficha:bg-verde/15 group-data-[cat=ninos]/ficha:bg-sello-malva/25 group-data-[cat=todas]/ficha:bg-marfil group-data-[cat=dental]/ficha:text-verde group-data-[cat=cuerpo]/ficha:text-terracota group-data-[cat=manos]/ficha:text-[#7d5a3f] group-data-[cat=labios]/ficha:text-terracota group-data-[cat=solar]/ficha:text-verde group-data-[cat=ninos]/ficha:text-[#7f4f66] group-data-[cat=todas]/ficha:text-terracota"><span class="h-1.5 w-1.5 rounded-full bg-current"></span><span id="etiqueta-categoria"></span></span>
+            <span data-campo="marca" class="text-sm italic text-verde/60"></span>
+          </div>
+          <h1 data-campo="nombre" class="mt-5 font-logo text-4xl leading-[1.08] text-verde sm:text-[3.4rem]"></h1>
           <p data-campo="frase" class="mt-4 text-lg text-verde/70"></p>
-          <p id="precio" class="mt-6 font-logo text-4xl text-terracota" aria-live="polite"></p>
+          <div class="mt-7 inline-flex flex-col rounded-[1.5rem] bg-crema px-6 py-4 ring-1 ring-tierra/15">
+            <span class="text-[10px] font-medium uppercase tracking-[.28em] text-verde/50">Precio</span>
+            <span class="mt-1 flex items-baseline gap-2"><span id="precio" class="font-sans text-3xl font-semibold tabular-nums tracking-tight text-verde" aria-live="polite"></span><span id="moneda" class="text-xs font-semibold tracking-[.15em] text-verde/45">COP</span></span>
+          </div>
 
           <div id="opciones" class="mt-8 space-y-6"></div>
 
@@ -200,25 +206,41 @@
   </template>
 
   <template id="plantilla-tarjeta">
-    <a data-href="url" data-reveal class="group relative flex flex-col rounded-[2.75rem] bg-crema/70 p-5 shadow-[0_14px_34px_-22px_rgba(59,81,76,.45)] ring-1 ring-white/70 backdrop-blur-sm opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0 hover:z-10 hover:scale-[1.05] hover:bg-crema hover:shadow-[0_34px_60px_-28px_rgba(59,81,76,.55)] focus-visible:scale-[1.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracota">
-      <div class="relative aspect-[4/5]">
-        <span aria-hidden="true" class="absolute inset-x-[4%] bottom-[2%] top-[16%] rounded-piedra bg-crema transition-all duration-700 ease-out group-hover:rotate-[-4deg] group-hover:rounded-piedra-2 group-data-[color=salvia]:bg-salvia/35 group-data-[color=verde]:bg-verde/15 group-data-[color=terracota]:bg-arcilla/40 group-data-[color=rosa]:bg-arcilla/25 group-data-[color=arena]:bg-tierra/30"></span>
-        <span aria-hidden="true" class="absolute right-[6%] top-[4%] h-[26%] w-[30%] rounded-piedra-3 bg-marfil/80 shadow-[inset_0_-6px_12px_rgba(174,136,106,.18)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-12"></span>
-        <img data-src="imagen" data-alt="alt" loading="lazy" class="absolute inset-x-[6%] bottom-[6%] top-[6%] h-[88%] w-[88%] object-contain drop-shadow-[0_18px_20px_rgba(59,81,76,.25)] transition duration-700 ease-out group-hover:-translate-y-2 group-hover:-rotate-2 group-hover:scale-110">
+    <a data-href="url" data-reveal class="group relative flex flex-col rounded-[2.75rem] bg-crema/70 p-3 shadow-[0_14px_34px_-22px_rgba(59,81,76,.45)] ring-1 ring-white/70 backdrop-blur-sm opacity-0 translate-y-8 transition duration-700 ease-out revealed:opacity-100 revealed:translate-y-0 hover:z-10 hover:scale-[1.05] hover:bg-crema hover:shadow-[0_34px_60px_-28px_rgba(59,81,76,.55)] focus-visible:scale-[1.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracota">
+      <div class="relative aspect-square">
+        <span aria-hidden="true" class="absolute inset-x-[4%] bottom-[2%] top-[14%] rounded-piedra bg-marfil transition-all duration-700 ease-out group-hover:rotate-[-4deg] group-hover:rounded-piedra-2 group-data-[color=salvia]:bg-salvia/35 group-data-[color=verde]:bg-verde/15 group-data-[color=terracota]:bg-arcilla/40 group-data-[color=rosa]:bg-arcilla/25 group-data-[color=arena]:bg-tierra/30"></span>
+        <span aria-hidden="true" class="absolute right-[6%] top-[3%] h-[24%] w-[28%] rounded-piedra-3 bg-marfil/80 shadow-[inset_0_-6px_12px_rgba(174,136,106,.18)] transition-transform duration-700 group-hover:-translate-y-2 group-hover:rotate-12"></span>
+        <img data-src="imagen" data-alt="alt" loading="lazy" class="absolute inset-[5%] h-[90%] w-[90%] object-contain drop-shadow-[0_18px_20px_rgba(59,81,76,.25)] transition duration-700 ease-out group-hover:-translate-y-2 group-hover:-rotate-2 group-hover:scale-110">
         <div class="absolute inset-0 hidden flex-col items-center justify-center gap-3 text-tierra group-data-[foto=no]:flex">
           <img src="/assets/img/recursos/piedras.png" alt="" class="h-24 w-auto animate-balanceo">
           <span class="text-[11px] uppercase tracking-[.25em]">Foto pronto</span>
         </div>
-        <img src="/assets/img/sellos/libre-disruptores-verde.png" alt="Producto libre de disruptores" title="Producto libre de disruptores" class="absolute bottom-[4%] left-[4%] h-9 w-9 transition-transform duration-500 group-hover:rotate-[20deg]">
-        <span data-ninos hidden class="absolute left-0 top-[18%] rounded-r-full bg-terracota py-1 pl-3 pr-4 text-[10px] font-medium uppercase tracking-[.2em] text-marfil">Para niños</span>
-        <span data-variantes hidden class="absolute bottom-[5%] right-[4%] rounded-full bg-marfil/90 px-3 py-1 text-[10px] uppercase tracking-[.18em] text-verde">Varias opciones</span>
+        <img src="/assets/img/sellos/libre-disruptores-verde.png" alt="Producto libre de disruptores" title="Producto libre de disruptores" class="absolute bottom-[3%] left-[3%] h-10 w-10 transition-transform duration-500 group-hover:rotate-[20deg]">
+        <span data-ninos hidden class="[&[hidden]]:hidden absolute left-[3%] top-[3%] inline-flex items-center gap-1.5 rounded-full bg-sello-malva py-1 pl-2 pr-3 text-[10px] font-semibold uppercase tracking-[.2em] text-marfil"><span class="h-1.5 w-1.5 rounded-full bg-marfil"></span>Para niños</span>
+        <span data-variantes hidden class="[&[hidden]]:hidden absolute bottom-[4%] right-[3%] inline-flex items-center gap-1.5 rounded-full bg-marfil/95 px-3 py-1 text-[10px] font-medium uppercase tracking-[.18em] text-verde shadow-sm"><svg aria-hidden="true" viewBox="0 0 12 12" class="h-2.5 w-2.5 fill-terracota"><circle cx="3" cy="6" r="2"/><circle cx="9" cy="6" r="2"/></svg>Varias opciones</span>
       </div>
-      <p class="mt-4 font-sans text-[11px] font-medium uppercase tracking-[.25em] text-tierra">_<span data-campo="categoria"></span></p>
-      <h3 data-campo="nombre" class="mt-1.5 font-titulo text-lg font-normal leading-snug text-verde transition-colors group-hover:text-terracota"></h3>
-      <p data-campo="frase" class="mt-1 text-sm text-verde/65"></p>
-      <div class="mt-auto flex items-center justify-between pt-4">
-        <span data-campo="precio" class="font-logo text-xl text-terracota"></span>
-        <span class="grid h-11 w-11 place-items-center rounded-piedra border border-verde/20 text-verde transition-all duration-500 group-hover:rounded-piedra-2 group-hover:border-terracota group-hover:bg-terracota group-hover:text-marfil"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+
+      <!-- Etiqueta del producto: colgante con ojal, como una etiqueta de papel -->
+      <div class="relative mt-3 flex flex-1 flex-col rounded-[1.9rem] bg-marfil px-5 pb-5 pt-7 ring-1 ring-tierra/15">
+        <span aria-hidden="true" class="absolute left-1/2 top-2.5 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-crema shadow-[inset_0_1px_2px_rgba(59,81,76,.35)] ring-1 ring-tierra/25"></span>
+        <span aria-hidden="true" class="absolute -left-1.5 top-[62%] h-3 w-3 rounded-full bg-crema/90 ring-1 ring-tierra/10"></span>
+        <span aria-hidden="true" class="absolute -right-1.5 top-[62%] h-3 w-3 rounded-full bg-crema/90 ring-1 ring-tierra/10"></span>
+        <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+          <span class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[.18em] group-data-[cat=dental]:bg-salvia/35 group-data-[cat=cuerpo]:bg-arcilla/30 group-data-[cat=manos]:bg-tierra/30 group-data-[cat=labios]:bg-terracota/15 group-data-[cat=solar]:bg-verde/15 group-data-[cat=ninos]:bg-sello-malva/25 group-data-[cat=todas]:bg-marfil group-data-[cat=dental]:text-verde group-data-[cat=cuerpo]:text-terracota group-data-[cat=manos]:text-[#7d5a3f] group-data-[cat=labios]:text-terracota group-data-[cat=solar]:text-verde group-data-[cat=ninos]:text-[#7f4f66] group-data-[cat=todas]:text-terracota"><span class="h-1.5 w-1.5 rounded-full bg-current"></span><span data-campo="categoria"></span></span>
+          <span data-campo="marca" class="truncate text-[11px] italic text-verde/55"></span>
+        </div>
+        <h3 data-campo="nombre" class="mt-3 font-logo text-[1.45rem] leading-[1.15] text-verde transition-colors duration-300 group-hover:text-terracota"></h3>
+        <p data-campo="frase" class="mt-1.5 text-sm leading-snug text-verde/65"></p>
+        <div class="mt-auto pt-4">
+          <div aria-hidden="true" class="mb-4 border-t border-dashed border-tierra/40"></div>
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <span data-campo="etiquetaPrecio" class="block text-[10px] font-medium uppercase tracking-[.28em] text-verde/50"></span>
+              <span class="mt-0.5 flex items-baseline gap-1.5"><span data-campo="precio" class="font-sans text-xl font-semibold tabular-nums tracking-tight text-verde"></span><span data-moneda class="text-[10px] font-semibold tracking-[.15em] text-verde/45">COP</span></span>
+            </div>
+            <span class="grid h-11 w-11 place-items-center rounded-piedra bg-verde text-marfil transition-all duration-500 group-hover:rounded-piedra-2 group-hover:bg-terracota"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current transition-transform duration-300 group-hover:translate-x-1" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </div>
       </div>
     </a>
   </template>
