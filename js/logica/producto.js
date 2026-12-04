@@ -3,6 +3,8 @@ import { obtenerProducto, obtenerConfig, obtenerCatalogo } from '../servicios/ap
 import { clonar, rellenar, formatoPrecio, enlaceWhatsapp, nombreCategoria } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
+import { agregar } from '../servicios/carrito.js';
+import { avisar } from './carrito.js';
 
 const id = new URLSearchParams(location.search).get('id');
 const ficha = document.getElementById('ficha');
@@ -40,7 +42,7 @@ if (!datos) {
 
   // Bloques opcionales
   $('bloque-inci').hidden = p.inci == null;
-  if (p.inci != null) $('barra-inci').style.setProperty('--inci', `${(p.inci / 20) * 100}%`);
+  if (p.inci != null) $('barra-inci').style.setProperty('--inci', String(p.inci / 20));
   $('acordeon-ingredientes').hidden = !p.ingredientes;
   if (!p.imagenes.length) $('imagen-principal').remove();
 
@@ -78,15 +80,36 @@ if (!datos) {
     contOpciones.append(grupo);
   }
 
-  function actualizarCompra() {
+  let cantidad = 1;
+  const precioActual = () => {
     const conPrecio = Object.values(eleccion).find((v) => v.precio != null);
-    const valor = conPrecio ? conPrecio.precio : p.precio;
-    $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor);
+    return conPrecio ? conPrecio.precio : p.precio;
+  };
+
+  function actualizarCompra() {
+    const valor = precioActual();
+    $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
     $('moneda').hidden = valor == null;
+    $('cantidad').textContent = cantidad;
     const detalle = Object.entries(eleccion).map(([k, v]) => `${k.toLowerCase()}: ${v.etiqueta}`).join(', ');
-    const texto = `${config.mensajeWhatsapp}${p.nombre}${detalle ? ` (${detalle})` : ` (${p.formato})`}.`;
+    const texto = `${config.mensajeWhatsapp}${cantidad > 1 ? `${cantidad} × ` : ''}${p.nombre}${detalle ? ` (${detalle})` : ` (${p.formato})`}.`;
     $('comprar').href = enlaceWhatsapp(config, texto);
   }
+
+  document.querySelectorAll('[data-cantidad]').forEach((b) =>
+    b.addEventListener('click', () => {
+      cantidad = Math.min(99, Math.max(1, cantidad + Number(b.dataset.cantidad)));
+      actualizarCompra();
+    })
+  );
+
+  $('agregar').addEventListener('click', () => {
+    const opciones = Object.fromEntries(Object.entries(eleccion).map(([k, v]) => [k, v.etiqueta]));
+    agregar({ id: p.id, nombre: p.nombre, imagen: p.imagenes[0], precio: precioActual(), opciones }, cantidad);
+    avisar(`${cantidad > 1 ? `${cantidad} × ` : ''}${p.nombre} quedó en tu pedido`);
+    cantidad = 1;
+    actualizarCompra();
+  });
   actualizarCompra();
 
   const lista = (idEl, plantilla, items) => $(idEl).replaceChildren(...items.map((texto) => clonar(plantilla, { texto })));

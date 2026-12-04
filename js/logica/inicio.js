@@ -18,7 +18,8 @@ categorias.forEach((c, i) => {
 
 productos.forEach((p, i) => {
   const t = tarjetaProducto(p, categorias, i);
-  t.classList.add('snap-start');
+  t.classList.add('snap-start', 'is-revealed'); // en el carrusel se muestran de una vez
+  t.style.transitionDelay = '';
   carrusel.append(t);
 });
 observarReveal(document);
@@ -31,7 +32,7 @@ document.querySelectorAll('[data-carrusel]').forEach((b) =>
 const barra = document.getElementById('progreso-carrusel');
 const actualizar = () => {
   const max = carrusel.scrollWidth - carrusel.clientWidth;
-  barra.style.setProperty('--avance', `${max > 0 ? (carrusel.scrollLeft / max) * 100 : 100}%`);
+  barra.style.setProperty('--avance', String(Math.max(0.08, max > 0 ? carrusel.scrollLeft / max : 1)));
 };
 carrusel.addEventListener('scroll', actualizar, { passive: true });
 actualizar();

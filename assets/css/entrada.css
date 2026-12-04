@@ -2,8 +2,53 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Paleta del manual en variables: el modo oscuro solo cambia los valores. */
+@layer base {
+  :root {
+    color-scheme: light;
+    --c-terracota: 173 94 80;
+    --c-arcilla: 210 145 121;
+    --c-marfil: 238 231 223;
+    --c-crema: 247 242 236;
+    --c-verde: 59 81 76;
+    --c-salvia: 154 172 175;
+    --c-tierra: 174 136 106;
+    --c-bosque: 59 81 76;
+    --c-hueso: 240 234 226;
+    --c-tinta-tierra: 125 90 63;
+    --c-tinta-malva: 127 79 102;
+    --c-malva: 175 130 150;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --c-terracota: 214 124 102;
+      --c-arcilla: 196 130 106;
+      --c-marfil: 23 31 29;
+      --c-crema: 33 44 41;
+      --c-verde: 228 220 209;
+      --c-salvia: 112 134 138;
+      --c-tierra: 184 148 118;
+      --c-bosque: 41 58 53;
+      --c-hueso: 240 234 226;
+      --c-tinta-tierra: 218 184 154;
+      --c-tinta-malva: 222 176 198;
+      --c-malva: 150 104 126;
+    }
+  }
+}
+
+/* Cambio de página suave: la barra lateral queda quieta y el marcador viaja entre secciones. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: 160ms ease-in both nuwa-salir; }
+::view-transition-new(root) { animation: 340ms cubic-bezier(.2,.7,.2,1) both nuwa-entrar; }
+::view-transition-group(marcador) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
+@keyframes nuwa-salir { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes nuwa-entrar { from { opacity: 0; transform: translateY(12px); } }
+
 /* Respeta a quien prefiere menos movimiento. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

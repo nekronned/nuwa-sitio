@@ -1,19 +1,26 @@
-/** Tailwind de Nuwa: colores y tipografías del manual de marca. */
+/** Tailwind de Nuwa: colores y tipografías del manual de marca.
+ *  Los colores salen de variables CSS (assets/css/entrada.css) para que el sitio
+ *  cambie solo entre modo claro y oscuro según el dispositivo. */
 const plugin = require('tailwindcss/plugin');
+const c = (nombre) => `rgb(var(--c-${nombre}) / <alpha-value>)`;
 
 module.exports = {
   content: ['./*.html', './js/**/*.js'],
+  darkMode: 'media',
   theme: {
     extend: {
       colors: {
-        terracota: '#AD5E50',
-        arcilla: '#D29179',
-        marfil: '#EEE7DF',
-        verde: '#3B514C',
-        salvia: '#9AACAF',
-        tierra: '#AE886A',
-        crema: '#F7F2EC',
-        sello: { verde: '#566B57', azul: '#567690', cafe: '#A07058', malva: '#AF8296' },
+        terracota: c('terracota'),
+        arcilla: c('arcilla'),
+        marfil: c('marfil'), // fondo de página
+        crema: c('crema'), // superficies elevadas
+        verde: c('verde'), // tinta principal
+        salvia: c('salvia'),
+        tierra: c('tierra'),
+        bosque: c('bosque'), // verde de marca para bloques oscuros (siempre oscuro)
+        hueso: c('hueso'), // texto sobre bloques de color (siempre claro)
+        tinta: { tierra: c('tinta-tierra'), malva: c('tinta-malva') },
+        sello: { verde: '#566B57', azul: '#567690', cafe: '#A07058', malva: c('malva') },
       },
       fontFamily: {
         logo: ['Fraunces', 'Georgia', 'serif'],
@@ -22,38 +29,21 @@ module.exports = {
         impacto: ['"Climate Crisis"', 'Lexend', 'sans-serif'],
       },
       borderRadius: {
-        blob: '42% 58% 63% 37% / 41% 44% 56% 59%',
-        // Formas de piedra: contornos suaves e irregulares inspirados en las piedras apiladas del manual
+        // Formas de piedra: contornos suaves e irregulares, como las piedras apiladas del manual
         piedra: '62% 38% 54% 46% / 55% 45% 55% 45%',
         'piedra-2': '45% 55% 40% 60% / 60% 50% 50% 40%',
         'piedra-3': '55% 45% 60% 40% / 45% 60% 40% 55%',
       },
+      transitionTimingFunction: { suave: 'cubic-bezier(.2,.7,.2,1)' },
       keyframes: {
-        blob: {
-          '0%,100%': { borderRadius: '42% 58% 63% 37% / 41% 44% 56% 59%' },
-          '33%': { borderRadius: '58% 42% 38% 62% / 55% 38% 62% 45%' },
-          '66%': { borderRadius: '36% 64% 52% 48% / 38% 61% 39% 62%' },
-        },
-        flotar: { '0%,100%': { transform: 'translateY(0) rotate(0deg)' }, '50%': { transform: 'translateY(-14px) rotate(3deg)' } },
-        mecer: { '0%,100%': { transform: 'rotate(-4deg)' }, '50%': { transform: 'rotate(4deg)' } },
-        cinta: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
         trazo: { from: { strokeDashoffset: '1' }, to: { strokeDashoffset: '0' } },
-        latido: { '0%': { boxShadow: '0 0 0 0 rgba(173,94,80,.45)' }, '70%': { boxShadow: '0 0 0 16px rgba(173,94,80,0)' }, '100%': { boxShadow: '0 0 0 0 rgba(173,94,80,0)' } },
         girar: { to: { transform: 'rotate(360deg)' } },
-        balanceo: { '0%,100%': { transform: 'rotate(-2deg) translateY(0)' }, '50%': { transform: 'rotate(2deg) translateY(-6px)' } },
-        ola: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        aparecer: { from: { opacity: '0', transform: 'translateY(6px) scale(.96)' }, to: { opacity: '1', transform: 'none' } },
       },
       animation: {
-        blob: 'blob 14s ease-in-out infinite',
-        flotar: 'flotar 6s ease-in-out infinite',
-        'flotar-lento': 'flotar 9s ease-in-out infinite',
-        mecer: 'mecer 7s ease-in-out infinite',
-        cinta: 'cinta 32s linear infinite',
-        trazo: 'trazo 2.8s ease-out forwards',
-        latido: 'latido 2.4s ease-out infinite',
+        trazo: 'trazo 1.6s ease-out forwards',
         girar: 'girar 40s linear infinite',
-        balanceo: 'balanceo 8s ease-in-out infinite',
-        ola: 'ola 18s linear infinite',
+        aparecer: 'aparecer .35s cubic-bezier(.2,.7,.2,1) both',
       },
     },
   },
@@ -63,8 +53,10 @@ module.exports = {
       addVariant('revealed', '&.is-revealed');
       addVariant('scrolled', '.is-scrolled &');
       addVariant('menu-open', '.menu-abierto &');
+      addVariant('carrito-open', '.carrito-abierto &');
       addVariant('activo', '&[aria-current="page"]');
       addVariant('pressed', '&[aria-pressed="true"]');
+      addVariant('vacio', '[data-vacio] &');
     }),
   ],
 };

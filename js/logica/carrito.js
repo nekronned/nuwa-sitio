@@ -1,0 +1,101 @@
+// Panel del carrito: lista, cantidades, total y salida a WhatsApp con el pedido escrito.
+import { obtenerItems, cambiarCantidad, quitar, contar, totales } from '../servicios/carrito.js';
+import { obtenerConfig } from '../servicios/api.js';
+import { clonar, formatoPrecio, enlaceWhatsapp } from './util.js';
+
+const panel = document.getElementById('carrito');
+const lista = document.getElementById('carrito-lista');
+const aviso = document.getElementById('aviso');
+let ultimoFoco = null;
+
+export function abrirCarrito() {
+  ultimoFoco = document.activeElement;
+  document.body.classList.remove('menu-abierto');
+  document.body.classList.add('carrito-abierto');
+  aviso.classList.remove('is-visible');
+  panel.inert = false;
+  panel.querySelector('button[data-carrito-cerrar]')?.focus({ preventScroll: true });
+}
+
+function cerrarCarrito() {
+  if (!document.body.classList.contains('carrito-abierto')) return;
+  document.body.classList.remove('carrito-abierto');
+  panel.inert = true;
+  ultimoFoco?.focus?.({ preventScroll: true });
+}
+
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-carrito-abrir]')) abrirCarrito();
+  else if (e.target.closest('[data-carrito-cerrar]')) cerrarCarrito();
+});
+document.addEventListener('keydown', (e) => e.key === 'Escape' && cerrarCarrito());
+
+const detalleOpciones = (opciones) => Object.entries(opciones).map(([k, v]) => `${k}: ${v}`).join(' · ');
+
+function pintar() {
+  const items = obtenerItems();
+  const cantidad = contar();
+
+  document.querySelectorAll('[data-carrito-cuenta]').forEach((el) => {
+    el.textContent = cantidad;
+    el.hidden = cantidad === 0;
+  });
+  panel.toggleAttribute('data-vacio', items.length === 0);
+  document.getElementById('carrito-resumen').textContent =
+    cantidad === 0 ? 'Aún sin productos' : `${cantidad} ${cantidad === 1 ? 'unidad' : 'unidades'}`;
+
+  lista.replaceChildren(...items.map((item) => {
+    const nodo = clonar('plantilla-item-carrito', {
+      nombre: item.nombre,
+      detalle: detalleOpciones(item.opciones),
+      cantidad: item.cantidad,
+      precio: item.precio == null ? 'Por confirmar' : formatoPrecio(item.precio * item.cantidad),
+      imagen: item.imagen || '/assets/img/recursos/piedras.png',
+      url: `/producto?id=${item.id}`,
+    });
+    nodo.querySelector('[data-menos]').addEventListener('click', () => cambiarCantidad(item.clave, item.cantidad - 1));
+    nodo.querySelector('[data-mas]').addEventListener('click', () => cambiarCantidad(item.clave, item.cantidad + 1));
+    nodo.querySelector('[data-quitar]').addEventListener('click', () => quitar(item.clave));
+    return nodo;
+  }));
+
+  const { total, pendientes } = totales();
+  document.getElementById('carrito-total').textContent = formatoPrecio(total);
+  document.getElementById('carrito-pendiente').hidden = !pendientes;
+}
+
+/** Texto del pedido tal como llega a WhatsApp. */
+export function mensajePedido(items) {
+  const lineas = items.map((i) => {
+    const opciones = Object.values(i.opciones).join(', ');
+    const precio = i.precio == null ? 'precio por confirmar' : formatoPrecio(i.precio * i.cantidad);
+    return `• ${i.cantidad} × ${i.nombre}${opciones ? ` (${opciones})` : ''} — ${precio}`;
+  });
+  const { total, pendientes } = totales();
+  return [
+    'Hola Nuwa, quiero hacer este pedido:',
+    '',
+    ...lineas,
+    '',
+    `Total estimado: ${formatoPrecio(total)} COP${pendientes ? ' (más los precios por confirmar)' : ''}`,
+  ].join('\n');
+}
+
+document.getElementById('carrito-enviar').addEventListener('click', async () => {
+  const items = obtenerItems();
+  if (!items.length) return;
+  const config = await obtenerConfig();
+  window.open(enlaceWhatsapp(config, mensajePedido(items)), '_blank', 'noopener');
+});
+
+let temporizador;
+/** Mensaje corto abajo de la pantalla con acceso al carrito. */
+export function avisar(texto) {
+  document.getElementById('aviso-texto').textContent = texto;
+  aviso.classList.add('is-visible');
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => aviso.classList.remove('is-visible'), 3200);
+}
+
+window.addEventListener('carrito', pintar);
+pintar();
