@@ -11,7 +11,7 @@ export function tarjetaProducto(p, categorias, indice = 0) {
     marca: p.marca,
     frase: p.frase,
     precio: precio.valor,
-    etiquetaPrecio: precio.etiqueta,
+    etiquetaPrecio: precio.etiqueta === 'Desde' ? 'Desde' : '',
     categoria: nombreCategoria(categorias, p.categoria),
     url,
     imagen: p.imagenes[0],
@@ -32,10 +32,10 @@ export function tarjetaProducto(p, categorias, indice = 0) {
   // Con variantes se elige en la ficha; sin variantes se agrega de una vez
   const boton = nodo.querySelector('[data-agregar]');
   if (p.opciones) {
-    boton.querySelector('[data-agregar-texto]').textContent = 'Elegir';
+    boton.querySelector('[data-agregar-texto]').textContent = `Elegir opciones de ${p.nombre}`;
     boton.addEventListener('click', () => (location.href = url));
   } else {
-    boton.setAttribute('aria-label', `Agregar ${p.nombre} al carrito`);
+    boton.querySelector('[data-agregar-texto]').textContent = `Agregar ${p.nombre} al carrito`;
     boton.addEventListener('click', () => {
       agregar({ id: p.id, nombre: p.nombre, imagen: p.imagenes[0], precio: p.precio });
       avisar(`${p.nombre} quedó en tu pedido`);
