@@ -4,11 +4,9 @@ export const config = {
   eslogan: 'Cuidarte con criterio',
   whatsapp: '570000000000', // PENDIENTE: número real, solo dígitos con código de país
   mensajeWhatsapp: 'Hola Nuwa, me interesa el producto: ',
-  horario: 'Lunes a viernes, 10:00 a 18:00', // PENDIENTE
-  correo: 'hola@nuwa.co', // PENDIENTE
-  instagram: 'https://instagram.com/', // PENDIENTE
-  facebook: 'https://facebook.com/', // PENDIENTE
-  tiktok: 'https://tiktok.com/', // PENDIENTE
+  correo: 'nuwaciencia@gmail.com',
+  instagram: 'https://www.instagram.com/nuwa.equilibrio/',
+  instagramUsuario: '@nuwa.equilibrio',
   despacho: 'Despachos en Colombia. Costos y plazos se confirman por WhatsApp.', // PENDIENTE
   pagos: 'Transferencia bancaria y tarjetas.', // PENDIENTE
 };

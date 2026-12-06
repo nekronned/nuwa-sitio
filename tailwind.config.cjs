@@ -1,12 +1,12 @@
 /** Tailwind de Nuwa: colores y tipografías del manual de marca.
  *  Los colores salen de variables CSS (assets/css/entrada.css) para que el sitio
- *  cambie solo entre modo claro y oscuro según el dispositivo. */
+ *  la paleta se ajuste en un solo lugar. */
 const plugin = require('tailwindcss/plugin');
 const c = (nombre) => `rgb(var(--c-${nombre}) / <alpha-value>)`;
 
 module.exports = {
   content: ['./*.html', './js/**/*.js'],
-  darkMode: 'media',
+  darkMode: 'class', // el sitio usa solo los colores del manual, sin modo oscuro
   theme: {
     extend: {
       colors: {
@@ -23,10 +23,10 @@ module.exports = {
         sello: { verde: '#566B57', azul: '#567690', cafe: '#A07058', malva: c('malva') },
       },
       fontFamily: {
-        logo: ['Fraunces', 'Georgia', 'serif'],
-        titulo: ['Lexend', 'system-ui', 'sans-serif'],
-        sans: ['Montserrat', 'system-ui', 'sans-serif'],
-        impacto: ['"Climate Crisis"', 'Lexend', 'sans-serif'],
+        logo: ['"Instrument Serif"', 'Georgia', 'serif'],
+        titulo: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
+        impacto: ['"Climate Crisis"', 'system-ui', 'sans-serif'],
       },
       borderRadius: {
         // Formas de piedra: contornos suaves e irregulares, como las piedras apiladas del manual

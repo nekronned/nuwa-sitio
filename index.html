@@ -8,14 +8,13 @@
   <meta property="og:title" content="Nuwa · Cuidarte con criterio">
   <meta property="og:description" content="Productos de cuidado personal seleccionados para minimizar la exposición a disruptores endocrinos.">
   <meta property="og:image" content="/assets/img/fotos/piedras.webp">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#EEE7DF" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#171F1D" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#EEE7DF">
   <link rel="icon" href="/assets/img/marca/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Lexend:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/assets/css/estilos.css?v=1796516598">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="/assets/css/estilos.css?v=1796590417">
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="bg-marfil font-sans text-verde antialiased selection:bg-arcilla/40 menu-open:overflow-hidden carrito-open:overflow-hidden">
@@ -304,7 +303,7 @@
     <!-- Cómo comprar: así se ve el pedido en WhatsApp -->
     <section id="comprar" data-seccion="Comprar" class="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 lg:grid-cols-2 lg:px-10">
       <div data-reveal class="opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">
-        <h2 class="font-titulo text-3xl font-light leading-tight sm:text-5xl">Tu pedido llega <span class="text-terracota">escrito</span> a WhatsApp</h2>
+        <h2 class="font-logo text-3xl leading-tight sm:text-5xl">Tu pedido llega <span class="text-terracota">escrito</span> a WhatsApp</h2>
         <p class="mt-6 max-w-md text-lg leading-relaxed text-verde/75">Elige tus productos, abre el carrito y toca «Continuar en WhatsApp». El mensaje sale escrito; pago y despacho los coordinamos ahí.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/productos" class="group/btn relative isolate inline-flex items-center gap-4 overflow-hidden rounded-full bg-terracota py-1.5 pl-7 pr-1.5 text-sm font-semibold tracking-wide text-hueso transition-shadow duration-300 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[42%_58%_46%_54%] before:bg-bosque before:transition-transform before:duration-500 before:ease-suave hover:shadow-[0_16px_32px_-16px_rgba(20,30,28,.7)] hover:before:-translate-y-[78%] hover:before:rotate-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Empezar a elegir <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hueso text-[#AD5E50] transition-transform duration-500 ease-suave group-hover/btn:-rotate-45"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -346,10 +345,10 @@
       </div>
       <div class="flex flex-1 flex-col px-1 pt-3.5">
         <span data-campo="marca" class="text-xs text-verde/55"></span>
-        <h3 data-campo="nombre" class="mt-1 font-logo text-[1.05rem] leading-snug text-verde transition-colors duration-300 group-hover:text-terracota sm:text-xl"></h3>
+        <h3 data-campo="nombre" class="mt-1 font-logo text-[1.35rem] leading-[1.1] text-verde transition-colors duration-300 group-hover:text-terracota sm:text-[1.6rem]"></h3>
         <p data-campo="descripcion" class="mt-1.5 line-clamp-2 text-sm leading-snug text-verde/60 max-sm:hidden"></p>
         <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-          <p class="tabular-nums leading-tight"><span data-campo="etiquetaPrecio" class="block text-[11px] text-verde/55"></span><span data-campo="precio" class="text-[15px] font-semibold text-verde sm:text-lg"></span></p>
+          <p class="tabular-nums leading-tight"><span data-campo="etiquetaPrecio" class="block text-[11px] text-verde/55"></span><span data-campo="precio" class="font-logo text-xl text-verde sm:text-2xl"></span></p>
           <button type="button" data-agregar class="relative z-20 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bosque text-hueso transition-[background-color,transform] duration-300 hover:bg-terracota active:scale-90 dark:bg-terracota dark:hover:bg-arcilla"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/></svg><span data-agregar-texto class="sr-only">Agregar</span></button>
         </div>
       </div>
@@ -359,44 +358,47 @@
   </main>
 
   <footer class="relative overflow-hidden bg-bosque text-hueso">
-    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-12 lg:px-10">
-      <div class="md:col-span-5">
-        <img src="/assets/img/marca/logo-marfil.png" alt="Nuwa Equilibrio" class="h-24 w-auto">
-        <p class="mt-6 max-w-xs text-sm leading-relaxed text-hueso/75">Seleccionamos productos de cuidado cotidiano con criterio científico, para que elegir bien sea simple.</p>
-      </div>
-      <div class="md:col-span-3">
-        <p class="font-logo text-lg italic text-arcilla">Explora</p>
-        <ul class="mt-4 space-y-2 text-sm text-hueso/80">
-          <li><a href="/productos" class="hover:text-arcilla">Productos</a></li>
-          <li><a href="/disruptores" class="hover:text-arcilla">Disruptores endocrinos</a></li>
-          <li><a href="/nosotras" class="hover:text-arcilla">Nosotras</a></li>
-          <li><a href="/preguntas" class="hover:text-arcilla">Preguntas frecuentes</a></li>
-        </ul>
-      </div>
-      <div class="md:col-span-4">
-        <p class="font-logo text-lg italic text-arcilla">Conversemos</p>
-        <ul class="mt-4 space-y-2 text-sm text-hueso/80">
-          <li><a data-whatsapp="Hola Nuwa" href="#" class="hover:text-arcilla">WhatsApp</a></li>
-          <li><a data-config="correo" href="#" class="hover:text-arcilla">correo</a></li>
-          <li data-config="horario"></li>
-        </ul>
-        <div class="mt-6 flex gap-3">
-          <a data-config="instagram" data-solo-enlace="1" href="#" target="_blank" rel="noopener" aria-label="Instagram" class="grid h-11 w-11 place-items-center rounded-full ring-1 ring-hueso/25 transition-colors hover:text-arcilla hover:ring-arcilla">
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" class="fill-current"/></svg>
-          </a>
-          <a data-config="facebook" data-solo-enlace="1" href="#" target="_blank" rel="noopener" aria-label="Facebook" class="grid h-11 w-11 place-items-center rounded-full ring-1 ring-hueso/25 transition-colors hover:text-arcilla hover:ring-arcilla">
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-current"><path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 0 0-2.2-.1c-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z"/></svg>
-          </a>
-          <a data-config="tiktok" data-solo-enlace="1" href="#" target="_blank" rel="noopener" aria-label="TikTok" class="grid h-11 w-11 place-items-center rounded-full ring-1 ring-hueso/25 transition-colors hover:text-arcilla hover:ring-arcilla">
-            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-current"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg>
-          </a>
+    <div class="mx-auto max-w-7xl px-5 pb-10 pt-16 lg:px-10 lg:pt-24">
+      <div class="grid items-end gap-12 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p class="font-impacto text-[2.6rem] leading-[.95] text-arcilla sm:text-7xl xl:text-8xl">Cuidarte</p>
+          <p class="mt-3 text-lg uppercase tracking-[.3em] text-hueso/90 sm:text-2xl">con criterio</p>
+          <p class="mt-6 max-w-md font-logo text-2xl leading-snug text-hueso/80 sm:text-3xl">Productos de cuidado cotidiano, elegidos uno por uno leyendo su etiqueta.</p>
         </div>
+        <svg viewBox="0 0 200 170" aria-hidden="true" class="hidden h-52 w-auto justify-self-end fill-none stroke-arcilla/70 lg:block" stroke-width="2" stroke-linecap="round">
+          <path d="M8 158 C50 140 150 140 192 158"/><ellipse cx="100" cy="128" rx="50" ry="18"/><ellipse cx="98" cy="96" rx="40" ry="15" transform="rotate(-4 98 96)"/><ellipse cx="103" cy="69" rx="31" ry="12" transform="rotate(3 103 69)"/><ellipse cx="97" cy="47" rx="21" ry="9" transform="rotate(-6 97 47)"/><ellipse cx="104" cy="30" rx="12" ry="7" transform="rotate(12 104 30)"/>
+        </svg>
       </div>
-    </div>
-    <div class="border-t border-hueso/10">
-      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-hueso/55 sm:flex-row sm:justify-between lg:px-10">
-        <p>© <span data-anio></span> Nuwa Equilibrio. Cuidarte con criterio.</p>
-        <p>La información de este sitio es educativa y no reemplaza la consulta con un profesional de la salud.</p>
+
+      <div class="mt-14 grid gap-4 sm:grid-cols-3">
+        <a data-whatsapp="Hola Nuwa" href="#" class="group flex items-center justify-between gap-4 rounded-[1.75rem] bg-terracota p-6 transition-transform duration-300 ease-suave hover:-translate-y-1">
+          <span><span class="block text-xs uppercase tracking-[.2em] text-hueso/70">Pedidos</span><span class="mt-1 block font-logo text-3xl">WhatsApp</span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-8 w-8 shrink-0 fill-current"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        </a>
+        <a data-config="instagram" data-solo-enlace="1" href="#" target="_blank" rel="noopener" class="group flex items-center justify-between gap-4 rounded-[1.75rem] bg-hueso/[.07] p-6 ring-1 ring-hueso/15 transition-transform duration-300 ease-suave hover:-translate-y-1">
+          <span class="min-w-0"><span class="block text-xs uppercase tracking-[.2em] text-hueso/60">Instagram</span><span data-config="instagramUsuario" class="mt-1 block truncate font-logo text-3xl">@nuwa.equilibrio</span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-8 w-8 shrink-0 fill-none stroke-current" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" class="fill-current"/></svg>
+        </a>
+        <a data-config="correo" data-solo-enlace="1" href="#" class="group flex items-center justify-between gap-4 rounded-[1.75rem] bg-hueso/[.07] p-6 ring-1 ring-hueso/15 transition-transform duration-300 ease-suave hover:-translate-y-1">
+          <span class="min-w-0"><span class="block text-xs uppercase tracking-[.2em] text-hueso/60">Correo</span><span data-config="correo" class="mt-1 block truncate font-logo text-2xl sm:text-[1.7rem]">nuwaciencia@gmail.com</span></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-8 w-8 shrink-0 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="m4.8 7.6 7.2 5.2 7.2-5.2"/></svg>
+        </a>
+      </div>
+
+      <nav aria-label="Pie de página" class="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-hueso/15 pt-8 font-logo text-2xl">
+        <a href="/productos" class="transition-colors hover:text-arcilla">Productos</a>
+        <a href="/disruptores" class="transition-colors hover:text-arcilla">Disruptores</a>
+        <a href="/nosotras" class="transition-colors hover:text-arcilla">Nosotras</a>
+        <a href="/preguntas" class="transition-colors hover:text-arcilla">Preguntas</a>
+        <a href="/contacto" class="transition-colors hover:text-arcilla">Contacto</a>
+      </nav>
+
+      <div class="mt-12 flex flex-col gap-6 text-xs text-hueso/55 sm:flex-row sm:items-end sm:justify-between">
+        <img src="/assets/img/marca/logo-marfil.png" alt="Nuwa Equilibrio" class="h-16 w-auto self-start">
+        <div class="sm:text-right">
+          <p>© <span data-anio></span> Nuwa Equilibrio.</p>
+          <p class="mt-1 max-w-sm">La información de este sitio es educativa y no reemplaza la consulta con un profesional de la salud.</p>
+        </div>
       </div>
     </div>
   </footer>
@@ -424,7 +426,7 @@
     <div class="border-t border-verde/10 bg-crema px-6 pb-6 pt-5 vacio:hidden">
       <div class="flex items-end justify-between">
         <span class="text-sm text-verde/65">Total estimado</span>
-        <span class="flex items-baseline gap-1.5"><span id="carrito-total" class="text-2xl font-semibold tabular-nums tracking-tight"></span><span class="text-[10px] font-semibold tracking-[.15em] text-verde/45">COP</span></span>
+        <span class="flex items-baseline gap-1.5"><span id="carrito-total" class="font-logo text-3xl"></span><span class="text-[10px] font-semibold tracking-[.15em] text-verde/45">COP</span></span>
       </div>
       <p id="carrito-pendiente" hidden class="mt-1 text-right text-xs text-terracota [&[hidden]]:hidden">Hay precios que confirmamos por WhatsApp.</p>
       <button type="button" id="carrito-enviar" class="mt-5 w-full justify-between group/btn relative isolate inline-flex items-center gap-4 overflow-hidden rounded-full bg-terracota py-1.5 pl-7 pr-1.5 text-sm font-semibold tracking-wide text-hueso transition-shadow duration-300 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[42%_58%_46%_54%] before:bg-bosque before:transition-transform before:duration-500 before:ease-suave hover:shadow-[0_16px_32px_-16px_rgba(20,30,28,.7)] hover:before:-translate-y-[78%] hover:before:rotate-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Continuar en WhatsApp <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hueso text-[#AD5E50]"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 fill-current"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></span></button>

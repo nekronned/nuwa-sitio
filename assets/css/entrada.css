@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Paleta del manual en variables: el modo oscuro solo cambia los valores. */
+/* Paleta del manual de marca en variables. */
 @layer base {
   :root {
     color-scheme: light;
@@ -18,23 +18,6 @@
     --c-tinta-tierra: 125 90 63;
     --c-tinta-malva: 127 79 102;
     --c-malva: 175 130 150;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --c-terracota: 214 124 102;
-      --c-arcilla: 196 130 106;
-      --c-marfil: 23 31 29;
-      --c-crema: 33 44 41;
-      --c-verde: 228 220 209;
-      --c-salvia: 112 134 138;
-      --c-tierra: 184 148 118;
-      --c-bosque: 41 58 53;
-      --c-hueso: 240 234 226;
-      --c-tinta-tierra: 218 184 154;
-      --c-tinta-malva: 222 176 198;
-      --c-malva: 150 104 126;
-    }
   }
 }
 

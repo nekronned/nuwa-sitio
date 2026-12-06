@@ -80,9 +80,6 @@ if (!datos) {
     $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
     $('moneda').hidden = valor == null;
     $('cantidad').textContent = cantidad;
-    const detalle = Object.entries(eleccion).map(([k, v]) => `${k.toLowerCase()}: ${v.etiqueta}`).join(', ');
-    const texto = `${config.mensajeWhatsapp}${cantidad > 1 ? `${cantidad} × ` : ''}${p.nombre}${detalle ? ` (${detalle})` : ''}.`;
-    $('comprar').href = enlaceWhatsapp(config, texto);
   }
 
   document.querySelectorAll('[data-cantidad]').forEach((b) =>
@@ -108,13 +105,19 @@ if (!datos) {
     $(`${idEl}-bloque`).hidden = items.length === 0;
   };
   pintarSellos('producto', 'sellos-producto');
+  $('caracteristicas').replaceChildren(...(p.caracteristicas || []).map((texto) => clonar('plantilla-caracteristica', { texto })));
+  $('caracteristicas').hidden = !(p.caracteristicas || []).length;
 
-  // Relacionados: misma categoría primero
+  // Primero los de la misma categoría; si son pocos, se completa con otros
   const { productos } = await obtenerCatalogo();
   const relacionados = [
     ...productos.filter((x) => x.id !== p.id && x.categoria === p.categoria),
     ...productos.filter((x) => x.id !== p.id && x.categoria !== p.categoria),
   ].slice(0, 4);
+  const mismos = productos.filter((x) => x.id !== p.id && x.categoria === p.categoria).length;
+  if (mismos >= 2) $('rel-cat').textContent = nombreCategoria(categorias, p.categoria).toLowerCase();
+  else $('rel-titulo').innerHTML = 'También te <em class="text-terracota">puede gustar</em>';
+  $('rel-enlace').href = `/productos?categoria=${p.categoria}`;
   const cont = $('relacionados');
   relacionados.forEach((x, i) => cont.append(tarjetaProducto(x, categorias, i)));
   observarReveal(document);
