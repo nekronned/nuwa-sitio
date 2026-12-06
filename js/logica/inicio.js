@@ -1,20 +1,10 @@
-// Inicio: accesos por categoría y carrusel con todo el portafolio.
+// Inicio: carrusel con todo el portafolio.
 import { obtenerCatalogo } from '../servicios/api.js';
-import { clonar } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
 
 const carrusel = document.getElementById('carrusel');
-const accesos = document.getElementById('accesos');
 const { productos, categorias } = await obtenerCatalogo();
-
-categorias.forEach((c, i) => {
-  const total = productos.filter((p) => p.categoria === c.id).length;
-  const nodo = clonar('plantilla-acceso', { nombre: c.nombre, total: `${total} ${total === 1 ? 'producto' : 'productos'}`, url: `/productos?categoria=${c.id}`, icono: c.icono });
-  nodo.dataset.cat = c.id;
-  nodo.style.transitionDelay = `${i * 80}ms`;
-  accesos.append(nodo);
-});
 
 productos.forEach((p, i) => {
   const t = tarjetaProducto(p, categorias, i);

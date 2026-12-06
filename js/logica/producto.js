@@ -22,28 +22,17 @@ if (!datos) {
   rellenar(ficha, {
     nombre: p.nombre,
     marca: p.marca,
-    frase: p.frase,
     descripcion: p.descripcion,
     categoria: nombreCategoria(categorias, p.categoria),
-    formato: p.formato,
-    aroma: p.aroma,
-    modoUso: p.modoUso || 'Sigue las indicaciones del envase.',
-    ingredientes: p.ingredientes,
-    certificacionDetalle: p.certificacionDetalle,
-    inci: p.inci == null ? '' : String(p.inci).replace('.', ','),
     imagen: p.imagenes[0],
     alt: p.nombre,
     urlCategoria: `/productos?categoria=${p.categoria}`,
   });
+
   ficha.dataset.color = p.color;
   ficha.dataset.cat = p.categoria;
-  $('etiqueta-categoria').textContent = nombreCategoria(categorias, p.categoria);
   ficha.dataset.foto = p.imagenes.length ? 'si' : 'no';
 
-  // Bloques opcionales
-  $('bloque-inci').hidden = p.inci == null;
-  if (p.inci != null) $('barra-inci').style.setProperty('--inci', String(p.inci / 20));
-  $('acordeon-ingredientes').hidden = !p.ingredientes;
   if (!p.imagenes.length) $('imagen-principal').remove();
 
   // Galería
@@ -92,7 +81,7 @@ if (!datos) {
     $('moneda').hidden = valor == null;
     $('cantidad').textContent = cantidad;
     const detalle = Object.entries(eleccion).map(([k, v]) => `${k.toLowerCase()}: ${v.etiqueta}`).join(', ');
-    const texto = `${config.mensajeWhatsapp}${cantidad > 1 ? `${cantidad} × ` : ''}${p.nombre}${detalle ? ` (${detalle})` : ` (${p.formato})`}.`;
+    const texto = `${config.mensajeWhatsapp}${cantidad > 1 ? `${cantidad} × ` : ''}${p.nombre}${detalle ? ` (${detalle})` : ''}.`;
     $('comprar').href = enlaceWhatsapp(config, texto);
   }
 
@@ -112,19 +101,13 @@ if (!datos) {
   });
   actualizarCompra();
 
-  const lista = (idEl, plantilla, items) => $(idEl).replaceChildren(...items.map((texto) => clonar(plantilla, { texto })));
-  lista('resumen', 'plantilla-punto', p.ingredientesResumen || []);
-  lista('alertas', 'plantilla-alerta', p.alertas || []);
-  lista('certificaciones', 'plantilla-chip', p.certificaciones || []);
-
-  // Sellos Nuwa separados en producto y empresa, como en el manual
+  // Sello Nuwa del producto
   const pintarSellos = (tipo, idEl) => {
     const items = p.sellos.filter((s) => sellos[s]?.tipo === tipo);
     $(idEl).replaceChildren(...items.map((s) => clonar('plantilla-sello', { nombre: sellos[s].corto || sellos[s].nombre, imagen: sellos[s].img, alt: sellos[s].nombre })));
     $(`${idEl}-bloque`).hidden = items.length === 0;
   };
   pintarSellos('producto', 'sellos-producto');
-  pintarSellos('empresa', 'sellos-empresa');
 
   // Relacionados: misma categoría primero
   const { productos } = await obtenerCatalogo();

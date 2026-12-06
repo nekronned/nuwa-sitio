@@ -38,7 +38,7 @@ function pintar() {
     if (estado.categoria === 'ninos' && !p.ninos) return false;
     if (!['todas', 'ninos'].includes(estado.categoria) && p.categoria !== estado.categoria) return false;
     if (!texto) return true;
-    return normalizar([p.nombre, p.marca, p.frase, p.aroma, p.descripcion, p.ingredientes].join(' ')).includes(texto);
+    return normalizar([p.nombre, p.marca, p.descripcion, ...(p.opciones || []).flatMap((o) => o.valores.map((v) => v.etiqueta))].join(' ')).includes(texto);
   });
   rejilla.replaceChildren(...lista.map((p, i) => tarjetaProducto(p, categorias, i)));
   contador.textContent = `${lista.length} ${lista.length === 1 ? 'producto' : 'productos'}`;

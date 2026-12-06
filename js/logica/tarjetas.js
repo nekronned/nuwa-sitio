@@ -9,7 +9,7 @@ export function tarjetaProducto(p, categorias, indice = 0) {
   const nodo = clonar('plantilla-tarjeta', {
     nombre: p.nombre,
     marca: p.marca,
-    frase: p.frase,
+    descripcion: p.descripcion,
     precio: precio.valor,
     etiquetaPrecio: precio.etiqueta === 'Desde' ? 'Desde' : '',
     categoria: nombreCategoria(categorias, p.categoria),

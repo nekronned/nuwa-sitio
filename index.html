@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Lexend:wght@300;400;500&family=Montserrat:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="/assets/css/estilos.css?v=1796421919">
+  <link rel="stylesheet" href="/assets/css/estilos.css?v=1796516598">
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="bg-marfil font-sans text-verde antialiased selection:bg-arcilla/40 menu-open:overflow-hidden carrito-open:overflow-hidden">
@@ -196,9 +196,7 @@
     <section id="portada" data-seccion="Portada" class="relative order-2 overflow-hidden pb-10 pt-10 lg:order-1 lg:pt-14">
       <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 lg:grid-cols-12 lg:px-10">
         <div class="lg:col-span-6">
-          <img src="/assets/img/marca/palabra-terracota.png" alt="Nuwa" class="hidden h-8 w-auto lg:block">
-          <ul class="mt-8 space-y-1 text-sm text-verde/70"><li>_Ingredientes limpios</li><li>_Producto probado</li><li>_Seguridad y confianza</li></ul>
-          <h1 class="mt-8">
+          <h1>
             <span class="block font-impacto text-[3.1rem] leading-[.95] text-terracota sm:text-7xl xl:text-8xl">Cuidarte</span>
             <span class="mt-3 block text-xl font-light uppercase tracking-[.3em] text-verde sm:text-3xl">con criterio</span>
           </h1>
@@ -214,28 +212,8 @@
         <div class="relative mx-auto aspect-[5/6] w-full max-w-[19rem] sm:max-w-md lg:col-span-6 lg:max-w-lg">
           <span aria-hidden="true" class="absolute inset-[4%_2%_0_8%] rotate-[-3deg] rounded-piedra bg-arcilla/30"></span>
           <img src="/assets/img/fotos/skinfood.webp" alt="Mujer sosteniendo la crema Skin Food junto a su rostro" fetchpriority="high" class="relative h-full w-full object-cover object-[68%_50%] [clip-path:url(#forma-piedras)]">
-          <div class="absolute bottom-[6%] left-0 hidden w-52 rounded-[1.75rem] bg-salvia sm:block p-5 text-hueso shadow-[0_20px_40px_-20px_rgba(15,22,20,.6)] sm:-left-6">
-            <div class="flex gap-2">
-              <img src="/assets/img/sellos/libre-disruptores-marfil.png" alt="" class="h-9 w-9">
-              <img src="/assets/img/sellos/b-corp-marfil.png" alt="" class="h-9 w-auto">
-              <img src="/assets/img/sellos/mujeres-marfil.png" alt="" class="h-9 w-9">
-            </div>
-            <p class="mt-3 text-sm font-semibold leading-snug">Adquiere el tuyo<br>y elige cuidarte</p>
-          </div>
-          <div class="absolute right-0 top-[2%] hidden h-32 w-32 place-items-center sm:grid">
-            <svg viewBox="0 0 100 100" class="absolute inset-0 animate-girar" aria-hidden="true">
-              <defs><path id="circulo" d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"/></defs>
-              <text class="fill-verde font-sans text-[9px] uppercase tracking-[.22em]"><textPath href="#circulo">libre de disruptores • ciencia cotidiana •</textPath></text>
-            </svg>
-            <img src="/assets/img/sellos/libre-disruptores-terracota.png" alt="Sello producto libre de disruptores" class="h-12 w-12 sm:h-14 sm:w-14">
-          </div>
         </div>
       </div>
-
-      <!-- Accesos por categoría -->
-      <nav aria-label="Categorías" class="mx-auto mt-14 max-w-7xl px-5 lg:px-10">
-        <ul id="accesos" class="-mx-5 flex gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-5"></ul>
-      </nav>
     </section>
 
     <!-- Productos (en celular es lo primero que se ve) -->
@@ -272,72 +250,41 @@
           <figure data-lectura data-reveal class="opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0 [transition-delay:120ms]">
             <div class="relative rotate-[1.2deg] rounded-[1.4rem] bg-[#F4EEE6] p-7 text-[#2E403B] shadow-[0_30px_60px_-30px_rgba(0,0,0,.55)] transition-transform duration-500 ease-suave hover:rotate-0 sm:p-9">
               <span aria-hidden="true" class="absolute -top-3 left-10 h-6 w-20 -rotate-3 rounded-sm bg-[#D29179]/60"></span>
-              <p class="flex items-center justify-between border-b border-[#2E403B]/15 pb-3 text-[11px] font-semibold uppercase tracking-[.22em] text-[#2E403B]/60"><span>Ingredientes</span><span>200 ml</span></p>
+              <p class="flex items-center justify-between border-b border-[#2E403B]/15 pb-3 text-[11px] font-semibold uppercase tracking-[.22em] text-[#2E403B]/60"><span>Ingredientes</span><span>Etiqueta de ejemplo</span></p>
               <p class="mt-4 text-[13px] uppercase leading-8 tracking-wide"><span>Aqua</span>, <span>Glycerin</span>, <span>Cetearyl Alcohol</span>, <button type="button" data-ingrediente aria-pressed="false" data-familia="Ftalatos" data-nota="Fijan la fragancia. Casi nunca aparecen con su nombre: se esconden detrás de «parfum» o «fragrance»." class="rounded-md px-0.5 font-semibold uppercase text-[#9A4F42] underline decoration-[#AD5E50] decoration-wavy decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:bg-[#AD5E50]/10 pressed:bg-[#AD5E50] pressed:text-[#F0EAE2] pressed:no-underline">Parfum</button>, <span>Butyrospermum Parkii Butter</span>, <button type="button" data-ingrediente aria-pressed="false" data-familia="Parabenos" data-nota="Conservantes frecuentes en cremas y cosméticos. Se reconocen por la terminación «-paraben»." class="rounded-md px-0.5 font-semibold uppercase text-[#9A4F42] underline decoration-[#AD5E50] decoration-wavy decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:bg-[#AD5E50]/10 pressed:bg-[#AD5E50] pressed:text-[#F0EAE2] pressed:no-underline">Methylparaben</button>, <button type="button" data-ingrediente aria-pressed="false" data-familia="Parabenos" data-nota="Otro de la misma familia. Cuando ves uno, suele haber más de uno en la lista." class="rounded-md px-0.5 font-semibold uppercase text-[#9A4F42] underline decoration-[#AD5E50] decoration-wavy decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:bg-[#AD5E50]/10 pressed:bg-[#AD5E50] pressed:text-[#F0EAE2] pressed:no-underline">Propylparaben</button>, <button type="button" data-ingrediente aria-pressed="false" data-familia="Filtro UV químico" data-nota="También llamado oxibenzona. Se estudia por su posible acción hormonal y por su efecto en los arrecifes." class="rounded-md px-0.5 font-semibold uppercase text-[#9A4F42] underline decoration-[#AD5E50] decoration-wavy decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:bg-[#AD5E50]/10 pressed:bg-[#AD5E50] pressed:text-[#F0EAE2] pressed:no-underline">Benzophenone-3</button>, <span>Tocopherol</span>, <button type="button" data-ingrediente aria-pressed="false" data-familia="Antibacteriano" data-nota="Se usó en jabones y cremas dentales y hoy está restringido en varios países." class="rounded-md px-0.5 font-semibold uppercase text-[#9A4F42] underline decoration-[#AD5E50] decoration-wavy decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:bg-[#AD5E50]/10 pressed:bg-[#AD5E50] pressed:text-[#F0EAE2] pressed:no-underline">Triclosan</button>.</p>
               <div data-lectura-caja class="mt-5 rounded-2xl bg-[#AD5E50]/10 p-4">
                 <p data-lectura-familia class="font-logo text-lg italic text-[#9A4F42]">Toca una palabra subrayada</p>
                 <p data-lectura-nota class="mt-1 text-sm leading-relaxed text-[#2E403B]/80">Así aparecen en una lista real algunas sustancias que revisamos antes de elegir un producto.</p>
               </div>
             </div>
-            <figcaption class="mt-5 text-center font-logo text-sm italic text-hueso/60">Etiqueta de ejemplo: no corresponde a ningún producto Nuwa.</figcaption>
           </figure>
           </div>
 
-          <div data-reveal class="mt-20 border-t border-hueso/15 pt-12 opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">
-            <p class="font-logo text-xl italic text-hueso/70">Y una vez dentro del cuerpo, pueden…</p>
-            <ul class="mt-8 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-hueso/15">
-            <li class="md:px-8 md:first:pl-0 md:last:pr-0">
-              <p class="font-impacto text-3xl text-arcilla sm:text-4xl">Imitan</p>
-              <p class="mt-3 max-w-xs text-sm leading-relaxed text-hueso/75">Se hacen pasar por hormonas y envían señales que el cuerpo no pidió.</p>
-            </li>
-            <li class="md:px-8 md:first:pl-0 md:last:pr-0">
-              <p class="font-impacto text-3xl text-arcilla sm:text-4xl">Bloquean</p>
-              <p class="mt-3 max-w-xs text-sm leading-relaxed text-hueso/75">Ocupan el lugar de las hormonas e impiden que hagan su trabajo.</p>
-            </li>
-            <li class="md:px-8 md:first:pl-0 md:last:pr-0">
-              <p class="font-impacto text-3xl text-arcilla sm:text-4xl">Alteran</p>
-              <p class="mt-3 max-w-xs text-sm leading-relaxed text-hueso/75">Cambian cómo el cuerpo produce, transporta o elimina sus propias hormonas.</p>
-            </li>
-            </ul>
-          </div>
         </div>
       </div>
     </section>
 
-    <section id="sellos" data-seccion="Sellos" class="px-5 py-24 lg:px-10">
-      <div data-reveal class="relative mx-auto max-w-6xl rounded-[3rem] bg-crema p-8 ring-1 ring-verde/[.06] sm:p-12 lg:p-16 opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">
-        <span aria-hidden="true" class="absolute inset-y-12 left-0 w-3 -translate-x-1/2 bg-[radial-gradient(circle,rgb(var(--c-marfil))_4px,transparent_5px)] bg-[length:12px_22px]"></span>
-        <div class="grid gap-14 lg:grid-cols-[1fr_1.7fr] lg:items-center">
-          <div>
-            <h2 class="font-logo text-4xl leading-[1.1] sm:text-5xl">Sellos que respaldan <em class="text-terracota">cada elección</em></h2>
-            <p class="mt-5 max-w-sm leading-relaxed text-verde/70">Uno habla del producto y lo lleva todo el portafolio. Los otros hablan de la empresa que lo fabrica.</p>
-          </div>
-          <div class="grid gap-10 sm:grid-cols-[auto_1fr] sm:items-center">
-            <div class="group flex flex-col items-center text-center">
-              <span class="grid h-40 w-40 place-items-center rounded-full bg-marfil ring-2 ring-terracota/30 transition-transform duration-500 ease-suave group-hover:rotate-6"><img src="/assets/img/sellos/libre-disruptores-verde.png" alt="" class="h-24 w-24 dark:brightness-0 dark:invert dark:opacity-85"></span>
-              <span class="mt-4 font-logo text-lg italic text-terracota">en cada producto</span>
-              <span class="max-w-[12rem] text-sm leading-snug text-verde/80">Libre de disruptores: revisamos la fórmula completa.</span>
-            </div>
-            <div class="sm:border-l sm:border-dashed sm:border-verde/20 sm:pl-10">
-              <p class="text-center font-logo text-lg italic text-verde/60 sm:text-left">según la marca</p>
-              <ul class="mt-6 grid grid-cols-3 gap-3 sm:gap-8">
-            <li class="group flex flex-col items-center text-center">
-              <span class="grid h-20 w-20 place-items-center rounded-full border-2 border-dashed border-verde/25 sm:h-28 sm:w-28 -rotate-6 transition-transform duration-500 ease-suave group-hover:rotate-0 group-hover:scale-105"><img src="/assets/img/sellos/b-corp-verde.png" alt="" class="h-11 w-auto sm:h-16 dark:brightness-0 dark:invert dark:opacity-85"></span>
-              <span class="mt-3 max-w-[11rem] text-xs leading-snug text-verde/80 sm:text-sm">Impacto positivo en la sociedad y el ambiente</span>
-            </li>
-            <li class="group flex flex-col items-center text-center">
-              <span class="grid h-20 w-20 place-items-center rounded-full border-2 border-dashed border-verde/25 sm:h-28 sm:w-28 rotate-3 transition-transform duration-500 ease-suave group-hover:rotate-0 group-hover:scale-105"><img src="/assets/img/sellos/practicas-laborales-verde.png" alt="" class="h-11 w-auto sm:h-16 dark:brightness-0 dark:invert dark:opacity-85"></span>
-              <span class="mt-3 max-w-[11rem] text-xs leading-snug text-verde/80 sm:text-sm">Prácticas laborales responsables</span>
-            </li>
-            <li class="group flex flex-col items-center text-center">
-              <span class="grid h-20 w-20 place-items-center rounded-full border-2 border-dashed border-verde/25 sm:h-28 sm:w-28 -rotate-2 transition-transform duration-500 ease-suave group-hover:rotate-0 group-hover:scale-105"><img src="/assets/img/sellos/mujeres-verde.png" alt="" class="h-11 w-auto sm:h-16 dark:brightness-0 dark:invert dark:opacity-85"></span>
-              <span class="mt-3 max-w-[11rem] text-xs leading-snug text-verde/80 sm:text-sm">Creada y liderada por mujeres</span>
-            </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+    <section id="sellos" data-seccion="Sellos" class="mx-auto max-w-6xl px-5 py-20 text-center lg:px-10">
+      <h2 data-reveal class="font-logo text-3xl sm:text-4xl opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">Nuestros <em class="text-terracota">sellos</em></h2>
+      <p data-reveal class="mx-auto mt-3 max-w-md text-verde/65 opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">El primero lo lleva todo el portafolio. Los otros reconocen a la empresa que fabrica cada producto.</p>
+      <ul data-reveal class="mt-10 grid grid-cols-2 gap-8 sm:grid-cols-4 opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">
+          <li class="flex flex-col items-center text-center">
+            <span class="grid h-20 w-20 place-items-center rounded-full bg-crema sm:h-24 sm:w-24"><img src="/assets/img/sellos/libre-disruptores-verde.png" alt="" class="h-11 w-auto sm:h-14 dark:brightness-0 dark:invert dark:opacity-85"></span>
+            <span class="mt-3 max-w-[10rem] text-xs leading-snug text-verde/75 sm:text-sm">Producto libre de disruptores</span>
+          </li>
+          <li class="flex flex-col items-center text-center">
+            <span class="grid h-20 w-20 place-items-center rounded-full bg-crema sm:h-24 sm:w-24"><img src="/assets/img/sellos/b-corp-verde.png" alt="" class="h-11 w-auto sm:h-14 dark:brightness-0 dark:invert dark:opacity-85"></span>
+            <span class="mt-3 max-w-[10rem] text-xs leading-snug text-verde/75 sm:text-sm">Empresa con impacto positivo</span>
+          </li>
+          <li class="flex flex-col items-center text-center">
+            <span class="grid h-20 w-20 place-items-center rounded-full bg-crema sm:h-24 sm:w-24"><img src="/assets/img/sellos/practicas-laborales-verde.png" alt="" class="h-11 w-auto sm:h-14 dark:brightness-0 dark:invert dark:opacity-85"></span>
+            <span class="mt-3 max-w-[10rem] text-xs leading-snug text-verde/75 sm:text-sm">Prácticas laborales responsables</span>
+          </li>
+          <li class="flex flex-col items-center text-center">
+            <span class="grid h-20 w-20 place-items-center rounded-full bg-crema sm:h-24 sm:w-24"><img src="/assets/img/sellos/mujeres-verde.png" alt="" class="h-11 w-auto sm:h-14 dark:brightness-0 dark:invert dark:opacity-85"></span>
+            <span class="mt-3 max-w-[10rem] text-xs leading-snug text-verde/75 sm:text-sm">Creada y liderada por mujeres</span>
+          </li>
+      </ul>
     </section>
 
     <!-- Key visual -->
@@ -350,15 +297,7 @@
           que el bienestar<br>comienza con el
           <span class="block font-impacto tracking-normal text-terracota">conocimiento</span>
         </p>
-        <svg viewBox="0 0 200 170" aria-hidden="true" class="mt-8 h-28 w-auto fill-none stroke-terracota" stroke-width="2.2" stroke-linecap="round">
-          <path pathLength="1" d="M8 158 C50 140 150 140 192 158" class="[stroke-dasharray:1] [stroke-dashoffset:1] group-[.is-revealed]:animate-trazo"/>
-          <ellipse pathLength="1" cx="100" cy="128" rx="50" ry="18" class="[stroke-dasharray:1] [stroke-dashoffset:1] group-[.is-revealed]:animate-trazo [animation-delay:.2s]"/>
-          <ellipse pathLength="1" cx="98" cy="96" rx="40" ry="15" transform="rotate(-4 98 96)" class="[stroke-dasharray:1] [stroke-dashoffset:1] group-[.is-revealed]:animate-trazo [animation-delay:.4s]"/>
-          <ellipse pathLength="1" cx="103" cy="69" rx="31" ry="12" transform="rotate(3 103 69)" class="[stroke-dasharray:1] [stroke-dashoffset:1] group-[.is-revealed]:animate-trazo [animation-delay:.6s]"/>
-          <ellipse pathLength="1" cx="97" cy="47" rx="21" ry="9" transform="rotate(-6 97 47)" class="[stroke-dasharray:1] [stroke-dashoffset:1] group-[.is-revealed]:animate-trazo [animation-delay:.8s]"/>
-          <ellipse pathLength="1" cx="104" cy="30" rx="12" ry="7" transform="rotate(12 104 30)" class="[stroke-dasharray:1] [stroke-dashoffset:1] group-[.is-revealed]:animate-trazo [animation-delay:1s]"/>
-        </svg>
-        <img src="/assets/img/marca/logo-terracota.png" alt="Nuwa Equilibrio" class="mt-6 h-16 w-auto">
+        <img src="/assets/img/marca/logo-terracota.png" alt="Nuwa Equilibrio" class="mt-10 h-16 w-auto">
       </div>
     </section>
 
@@ -369,7 +308,6 @@
         <p class="mt-6 max-w-md text-lg leading-relaxed text-verde/75">Elige tus productos, abre el carrito y toca «Continuar en WhatsApp». El mensaje sale escrito; pago y despacho los coordinamos ahí.</p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href="/productos" class="group/btn relative isolate inline-flex items-center gap-4 overflow-hidden rounded-full bg-terracota py-1.5 pl-7 pr-1.5 text-sm font-semibold tracking-wide text-hueso transition-shadow duration-300 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[42%_58%_46%_54%] before:bg-bosque before:transition-transform before:duration-500 before:ease-suave hover:shadow-[0_16px_32px_-16px_rgba(20,30,28,.7)] hover:before:-translate-y-[78%] hover:before:rotate-45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracota">Empezar a elegir <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-hueso text-[#AD5E50] transition-transform duration-500 ease-suave group-hover/btn:-rotate-45"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-          <button type="button" data-carrito-abrir class="group/btn relative isolate inline-flex items-center gap-3 overflow-hidden rounded-full border border-verde/25 px-7 py-[1.05rem] text-sm font-medium tracking-wide text-verde transition-colors duration-300 before:absolute before:-inset-x-[15%] before:top-[115%] before:-z-10 before:aspect-square before:rounded-[55%_45%_60%_40%] before:bg-arcilla/30 before:transition-transform before:duration-500 before:ease-suave hover:border-arcilla hover:before:-translate-y-[78%]">Ver mi carrito</button>
         </div>
       </div>
       <div class="relative mx-auto w-full max-w-md">
@@ -394,15 +332,6 @@
       </div>
     </section>
 
-  <template id="plantilla-acceso">
-    <li data-reveal class="group shrink-0 opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">
-      <a data-href="url" class="relative flex h-full items-center gap-4 whitespace-nowrap rounded-[2rem] bg-crema p-2.5 pr-10 shadow-[0_12px_28px_-22px_rgba(15,22,20,.5)] ring-1 ring-verde/[.06] transition-[transform,box-shadow] duration-300 ease-suave hover:-translate-y-1 hover:shadow-[0_22px_40px_-24px_rgba(15,22,20,.55)]">
-        <span class="grid h-14 w-14 shrink-0 place-items-center rounded-piedra transition-transform duration-500 ease-suave group-hover:rotate-6 group-data-[cat=dental]:bg-salvia/35 group-data-[cat=cuerpo]:bg-arcilla/30 group-data-[cat=manos]:bg-tierra/30 group-data-[cat=labios]:bg-terracota/15 group-data-[cat=solar]:bg-verde/15 group-data-[cat=ninos]:bg-sello-malva/25 group-data-[cat=todas]:bg-marfil"><img data-src="icono" alt="" class="h-9 w-9 object-contain"></span>
-        <span><span data-campo="nombre" class="block font-logo text-lg leading-tight text-verde"></span><span data-campo="total" class="mt-0.5 block text-[10px] font-semibold uppercase tracking-[.2em] group-data-[cat=dental]:text-verde group-data-[cat=cuerpo]:text-terracota group-data-[cat=manos]:text-tinta-tierra group-data-[cat=labios]:text-terracota group-data-[cat=solar]:text-verde group-data-[cat=ninos]:text-tinta-malva group-data-[cat=todas]:text-terracota"></span></span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="absolute right-4 h-4 w-4 -translate-x-1 text-terracota opacity-0 transition-[opacity,transform] duration-300 group-hover:translate-x-0 group-hover:opacity-100 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </li>
-  </template>
 
   <template id="plantilla-tarjeta">
     <article data-reveal class="group relative flex flex-col opacity-0 translate-y-5 transition-[opacity,transform] duration-500 ease-suave revealed:opacity-100 revealed:translate-y-0">
@@ -418,6 +347,7 @@
       <div class="flex flex-1 flex-col px-1 pt-3.5">
         <span data-campo="marca" class="text-xs text-verde/55"></span>
         <h3 data-campo="nombre" class="mt-1 font-logo text-[1.05rem] leading-snug text-verde transition-colors duration-300 group-hover:text-terracota sm:text-xl"></h3>
+        <p data-campo="descripcion" class="mt-1.5 line-clamp-2 text-sm leading-snug text-verde/60 max-sm:hidden"></p>
         <div class="mt-auto flex items-center justify-between gap-2 pt-3">
           <p class="tabular-nums leading-tight"><span data-campo="etiquetaPrecio" class="block text-[11px] text-verde/55"></span><span data-campo="precio" class="text-[15px] font-semibold text-verde sm:text-lg"></span></p>
           <button type="button" data-agregar class="relative z-20 grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bosque text-hueso transition-[background-color,transform] duration-300 hover:bg-terracota active:scale-90 dark:bg-terracota dark:hover:bg-arcilla"><svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 fill-none stroke-current" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v12M6 12h12"/></svg><span data-agregar-texto class="sr-only">Agregar</span></button>
