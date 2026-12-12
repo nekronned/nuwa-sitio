@@ -64,20 +64,33 @@ function pintar() {
   document.getElementById('carrito-pendiente').hidden = !pendientes;
 }
 
-/** Texto del pedido tal como llega a WhatsApp. */
+/** Texto del pedido tal como llega a WhatsApp: cambia según lo que haya en el carrito. */
 export function mensajePedido(items) {
-  const lineas = items.map((i) => {
+  const unidades = items.reduce((s, i) => s + i.cantidad, 0);
+  const lineas = items.map((i, n) => {
     const opciones = Object.values(i.opciones).join(', ');
-    const precio = i.precio == null ? 'precio por confirmar' : formatoPrecio(i.precio * i.cantidad);
-    return `• ${i.cantidad} × ${i.nombre}${opciones ? ` (${opciones})` : ''} — ${precio}`;
+    const precio = i.precio == null
+      ? 'precio por confirmar'
+      : i.cantidad > 1
+        ? `${i.cantidad} × ${formatoPrecio(i.precio)} = ${formatoPrecio(i.precio * i.cantidad)}`
+        : formatoPrecio(i.precio);
+    return `${n + 1}. ${i.nombre}${opciones ? ` (${opciones})` : ''}\n    ${precio}`;
   });
   const { total, pendientes } = totales();
+  const saludo = items.length === 1 && unidades === 1
+    ? 'Hola Nuwa, quiero pedir este producto:'
+    : `Hola Nuwa, quiero hacer este pedido (${unidades} ${unidades === 1 ? 'producto' : 'productos'}):`;
+  const totalTxt = total
+    ? `Total estimado: ${formatoPrecio(total)} COP${pendientes ? ' + productos por confirmar' : ''}`
+    : 'Total: por confirmar';
   return [
-    'Hola Nuwa, quiero hacer este pedido:',
+    saludo,
     '',
     ...lineas,
     '',
-    `Total estimado: ${formatoPrecio(total)} COP${pendientes ? ' (más los precios por confirmar)' : ''}`,
+    totalTxt,
+    '',
+    '¿Me confirman disponibilidad y el costo del envío? Gracias.',
   ].join('\n');
 }
 

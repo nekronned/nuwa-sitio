@@ -2,7 +2,8 @@
 // en la barra lateral, aparición al bajar, enlaces de WhatsApp, carrito y año del pie.
 import { obtenerConfig } from '../servicios/api.js';
 import { clonar, enlaceWhatsapp } from './util.js';
-import './carrito.js';
+import { mensajePedido } from './carrito.js';
+import { obtenerItems } from '../servicios/carrito.js';
 
 // Scroll: un solo cálculo por cuadro
 const avance = document.getElementById('avance');
@@ -73,13 +74,18 @@ if (espia && secciones.length > 1) {
   secciones.forEach((s) => marcar.observe(s));
 }
 
-// Enlaces de WhatsApp y datos de contacto
+// Enlaces de WhatsApp: mensaje general o, si hay algo en el carrito, el pedido escrito
 obtenerConfig().then((config) => {
-  document.querySelectorAll('[data-whatsapp]').forEach((a) => {
-    a.href = enlaceWhatsapp(config, a.dataset.whatsapp || 'Hola Nuwa, quiero más información.');
-    a.target = '_blank';
-    a.rel = 'noopener';
-  });
+  const enlazar = () => {
+    const items = obtenerItems();
+    document.querySelectorAll('[data-whatsapp]').forEach((a) => {
+      a.href = enlaceWhatsapp(config, items.length ? mensajePedido(items) : config.mensajeWhatsapp);
+      a.target = '_blank';
+      a.rel = 'noopener';
+    });
+  };
+  enlazar();
+  window.addEventListener('carrito', enlazar);
   document.querySelectorAll('[data-config]').forEach((el) => {
     const valor = config[el.dataset.config];
     if (!valor) return;

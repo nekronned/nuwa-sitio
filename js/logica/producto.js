@@ -80,6 +80,7 @@ if (!datos) {
     $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
     $('moneda').hidden = valor == null;
     $('cantidad').textContent = cantidad;
+    $('barra-precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
   }
 
   document.querySelectorAll('[data-cantidad]').forEach((b) =>
@@ -97,6 +98,27 @@ if (!datos) {
     actualizarCompra();
   });
   actualizarCompra();
+
+  // Barra fija en celular cuando el botón principal sale de la pantalla
+  const barra = $('barra-compra');
+  document.body.append(barra); // fuera de contenedores con transform
+  $('barra-nombre').textContent = p.nombre;
+  let pausa = false;
+  let cuadro = 0;
+  const revisarBarra = () => {
+    cuadro = 0;
+    barra.toggleAttribute('data-visible', !pausa && $('agregar').getBoundingClientRect().bottom < 0);
+  };
+  addEventListener('scroll', () => { cuadro ||= requestAnimationFrame(revisarBarra); }, { passive: true });
+  $('barra-agregar').addEventListener('click', () => {
+    $('agregar').click();
+    pausa = true;
+    barra.removeAttribute('data-visible');
+    setTimeout(() => {
+      pausa = false;
+      revisarBarra();
+    }, 2800);
+  });
 
   // Sello Nuwa del producto
   const pintarSellos = (tipo, idEl) => {
