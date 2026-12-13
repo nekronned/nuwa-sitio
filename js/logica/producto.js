@@ -1,6 +1,6 @@
 // Ficha de producto: lee ?id=, rellena la vista y maneja las variantes (tamaño, aroma).
-import { obtenerProducto, obtenerConfig, obtenerCatalogo } from '../servicios/api.js';
-import { clonar, rellenar, formatoPrecio, enlaceWhatsapp, nombreCategoria } from './util.js';
+import { obtenerProducto, obtenerCatalogo } from '../servicios/api.js';
+import { clonar, rellenar, formatoPrecio, nombreCategoria, nombrePedido, opcionesFijas } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
 import { agregar } from '../servicios/carrito.js';
@@ -11,14 +11,14 @@ const ficha = document.getElementById('ficha');
 const noEncontrado = document.getElementById('no-encontrado');
 const $ = (sel) => document.getElementById(sel);
 
-const [datos, config] = await Promise.all([id ? obtenerProducto(id) : null, obtenerConfig()]);
+const datos = id ? await obtenerProducto(id) : null;
 
 if (!datos) {
   ficha.hidden = true;
   noEncontrado.hidden = false;
 } else {
   const { producto: p, sellos, categorias } = datos;
-  document.title = `${p.nombre} · Nuwa`;
+  document.title = `${nombrePedido(p)} · Nuwa`;
   rellenar(ficha, {
     nombre: p.nombre,
     marca: p.marca,
@@ -56,7 +56,7 @@ if (!datos) {
     const grupo = clonar('plantilla-opcion', { nombre: op.nombre });
     const botones = grupo.querySelector('[data-valores]');
     op.valores.forEach((v, i) => {
-      const b = clonar('plantilla-valor', { etiqueta: v.etiqueta });
+      const b = clonar('plantilla-valor', { etiqueta: v.etiqueta, precio: v.precio != null ? `· ${formatoPrecio(v.precio)}` : '' });
       b.setAttribute('aria-pressed', String(i === 0));
       b.addEventListener('click', () => {
         eleccion[op.nombre] = v;
@@ -81,6 +81,10 @@ if (!datos) {
     $('moneda').hidden = valor == null;
     $('cantidad').textContent = cantidad;
     $('barra-precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
+    if (p.precioRegular) {
+      $('precio-antes').textContent = formatoPrecio(p.precioRegular * cantidad);
+      $('ahorro').textContent = `Ahorras ${formatoPrecio((p.precioRegular - p.precio) * cantidad)}`;
+    }
   }
 
   document.querySelectorAll('[data-cantidad]').forEach((b) =>
@@ -92,17 +96,27 @@ if (!datos) {
 
   $('agregar').addEventListener('click', () => {
     const opciones = Object.fromEntries(Object.entries(eleccion).map(([k, v]) => [k, v.etiqueta]));
-    agregar({ id: p.id, nombre: p.nombre, imagen: p.imagenes[0], precio: precioActual(), opciones }, cantidad);
-    avisar(`${cantidad > 1 ? `${cantidad} × ` : ''}${p.nombre} quedó en tu pedido`);
+    agregar({ id: p.id, nombre: nombrePedido(p), imagen: p.imagenes[0], precio: precioActual(), opciones: { ...opcionesFijas(p), ...opciones } }, cantidad);
+    avisar(`${cantidad > 1 ? `${cantidad} × ` : ''}${nombrePedido(p)} quedó en tu pedido`);
     cantidad = 1;
     actualizarCompra();
   });
+  // Kits: mensaje, precio por separado y contenido
+  if (p.kit) {
+    $('kit-sorpresa').hidden = false;
+    $('precio-antes').hidden = false;
+    $('ahorro').hidden = false;
+    $('kit-contenido').hidden = false;
+    $('kit-lista').replaceChildren(...p.kit.contenido.map((c) =>
+      clonar('plantilla-contenido', { nombre: c.nombre, precio: formatoPrecio(c.precio), url: `/productos?categoria=${c.categoria}` })));
+    $('kit-suma').textContent = formatoPrecio(p.precioRegular);
+  }
   actualizarCompra();
 
   // Barra fija en celular cuando el botón principal sale de la pantalla
   const barra = $('barra-compra');
   document.body.append(barra); // fuera de contenedores con transform
-  $('barra-nombre').textContent = p.nombre;
+  $('barra-nombre').textContent = nombrePedido(p);
   let pausa = false;
   let cuadro = 0;
   const revisarBarra = () => {
@@ -129,12 +143,14 @@ if (!datos) {
   pintarSellos('producto', 'sellos-producto');
   $('caracteristicas').replaceChildren(...(p.caracteristicas || []).map((texto) => clonar('plantilla-caracteristica', { texto })));
   $('caracteristicas').hidden = !(p.caracteristicas || []).length;
+  if ($('caracteristicas').hidden) $('caracteristicas').classList.add('hidden');
 
   // Primero los de la misma categoría; si son pocos, se completa con otros
   const { productos } = await obtenerCatalogo();
+  // (los kits no rellenan la lista de un producto suelto)
   const relacionados = [
     ...productos.filter((x) => x.id !== p.id && x.categoria === p.categoria),
-    ...productos.filter((x) => x.id !== p.id && x.categoria !== p.categoria),
+    ...productos.filter((x) => x.id !== p.id && x.categoria !== p.categoria && x.categoria !== 'kits'),
   ].slice(0, 4);
   const mismos = productos.filter((x) => x.id !== p.id && x.categoria === p.categoria).length;
   if (mismos >= 2) $('rel-cat').textContent = nombreCategoria(categorias, p.categoria).toLowerCase();

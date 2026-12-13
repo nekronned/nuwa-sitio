@@ -1,4 +1,4 @@
-// Catálogo: filtros por categoría y "para niños", búsqueda y miga "Productos / Categoría".
+// Catálogo: filtros por categoría (kits incluidos) y "para niños", búsqueda y miga "Productos / Categoría".
 import { obtenerCatalogo } from '../servicios/api.js';
 import { clonar, nombreCategoria } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
@@ -50,8 +50,9 @@ function pintar() {
     if (estado.categoria === 'ninos' && !p.ninos) return false;
     if (!['todas', 'ninos'].includes(estado.categoria) && p.categoria !== estado.categoria) return false;
     if (!texto) return true;
-    const aromas = (p.opciones || []).flatMap((o) => o.valores.map((v) => v.etiqueta));
-    return normalizar([p.nombre, p.marca, p.descripcion, ...aromas].join(' ')).includes(texto);
+    const variantes = (p.opciones || []).flatMap((o) => o.valores.map((v) => v.etiqueta));
+    const contenido = (p.kit?.contenido || []).map((c) => c.nombre);
+    return normalizar([p.nombre, p.marca, p.descripcion, p.kit ? 'kit' : '', ...variantes, ...contenido].join(' ')).includes(texto);
   });
   rejilla.replaceChildren(...lista.map((p, i) => tarjetaProducto(p, categorias, i)));
   $('titulo-cat').textContent = titulo(estado.categoria);

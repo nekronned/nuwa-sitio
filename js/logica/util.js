@@ -35,3 +35,13 @@ export const enlaceWhatsapp = (config, texto) =>
   `https://wa.me/${config.whatsapp}?text=${encodeURIComponent(texto)}`;
 
 export const nombreCategoria = (categorias, id) => categorias.find((c) => c.id === id)?.nombre ?? '';
+
+/** Lista en español: "a, b y c". */
+export const enumerar = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs[0] ?? '');
+
+/** Nombre con el que el producto entra al pedido (los kits llevan "Kit" adelante). */
+export const nombrePedido = (p) => (p.kit ? `Kit ${p.nombre}` : p.nombre);
+
+/** Opciones fijas que acompañan al producto en el pedido: el contenido de un kit. */
+export const opcionesFijas = (p) =>
+  p.kit ? { Incluye: enumerar(p.kit.contenido.map((c) => c.nombre.toLowerCase())) } : {};

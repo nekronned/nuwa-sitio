@@ -1,9 +1,12 @@
 // Catálogo Nuwa: fuente única de datos.
-// Basado en "Breves descripciones_Productos Nuwa.docx" (nombre, descripción y precio).
+// Basado en "Breves descripciones_Productos Nuwa.docx" y en la revisión del 11.12.2026 (kits, sabores, fotos).
+// Se edita a mano: este archivo es la fuente de verdad del catálogo.
 // precio en pesos colombianos; null = "Consultar precio".
-// opciones: variantes que elige el cliente (tamaño, aroma). Si un valor trae precio, reemplaza al precio base.
+// opciones: variantes que elige el cliente (tamaño, aroma, sabor). Si un valor trae precio, reemplaza al precio base.
+// kit: { contenido: [{ nombre, precio, categoria }] }. precioRegular = suma de los productos por separado.
 
 export const categorias = [
+  { id: 'kits', nombre: 'Kits', icono: '/assets/img/recursos/piedras.png' },
   { id: 'dental', nombre: 'Cuidado dental', icono: '/assets/img/recursos/molecula.png' },
   { id: 'cuerpo', nombre: 'Cuerpo', icono: '/assets/img/recursos/hoja-2.png' },
   { id: 'manos', nombre: 'Manos', icono: '/assets/img/recursos/hoja-1.png' },
@@ -22,19 +25,31 @@ export const sellos = {
 export const productos = [
   {
     "id": "crema-dental-dr-bronners",
-    "nombre": "Crema dental Dr. Bronner's (menta)",
+    "nombre": "Crema dental Dr. Bronner's",
     "marca": "Dr. Bronner's",
     "categoria": "dental",
     "ninos": false,
     "precio": 38000,
-    "descripcion": "Crema dental de menta de 140 g, con aceite de coco, aloe vera y aceites esenciales puros. Refresca el aliento y ayuda a eliminar la placa, sin lauril sulfato de sodio ni flúor. Vegana, con al menos 70% de ingredientes orgánicos certificados.",
+    "descripcion": "Crema dental de 140 g en sabor menta o hierbabuena, con aceite de coco, aloe vera y aceites esenciales puros. Refresca el aliento y ayuda a eliminar la placa, sin lauril sulfato de sodio ni flúor. Vegana, con al menos 70% de ingredientes orgánicos certificados.",
     "caracteristicas": [
       "Sin flúor",
       "Sin lauril sulfato de sodio",
       "Vegana",
       "70 % orgánico certificado"
     ],
-    "opciones": null,
+    "opciones": [
+      {
+        "nombre": "Sabor",
+        "valores": [
+          {
+            "etiqueta": "Menta"
+          },
+          {
+            "etiqueta": "Hierbabuena"
+          }
+        ]
+      }
+    ],
     "sellos": [
       "libre-disruptores"
     ],
@@ -121,7 +136,7 @@ export const productos = [
             "etiqueta": "Rosa"
           },
           {
-            "etiqueta": "Té verde"
+            "etiqueta": "Árbol de té"
           }
         ]
       }
@@ -129,7 +144,9 @@ export const productos = [
     "sellos": [
       "libre-disruptores"
     ],
-    "imagenes": [],
+    "imagenes": [
+      "/assets/img/productos/jabon-liquido-dr-bronners-18-en-1.webp"
+    ],
     "color": "verde"
   },
   {
@@ -198,28 +215,6 @@ export const productos = [
       "/assets/img/productos/skin-food-weleda.webp"
     ],
     "color": "verde"
-  },
-  {
-    "id": "crema-manos-granada-weleda",
-    "nombre": "Crema de manos Weleda granada",
-    "marca": "Weleda",
-    "categoria": "manos",
-    "ninos": false,
-    "precio": null,
-    "descripcion": "Crema de manos de 50 ml de rápida absorción con aceite orgánico de granada, manteca de karité y aceite de sésamo. Protege del resecamiento del agua y el aire seco, ideal para manos maduras. Aroma a naranja, davana y vainilla. Certificado NATRUE",
-    "caracteristicas": [
-      "Certificado NATRUE",
-      "Rápida absorción",
-      "Para manos maduras"
-    ],
-    "opciones": null,
-    "sellos": [
-      "libre-disruptores"
-    ],
-    "imagenes": [
-      "/assets/img/productos/crema-manos-granada-weleda.webp"
-    ],
-    "color": "terracota"
   },
   {
     "id": "crema-manos-sin-perfume-weleda",
@@ -333,7 +328,7 @@ export const productos = [
       "libre-disruptores"
     ],
     "imagenes": [
-      "/assets/img/productos/desodorante-toms.webp"
+      "/assets/img/productos/desodorante-toms-sin-olor.webp"
     ],
     "color": "salvia"
   },
@@ -370,7 +365,123 @@ export const productos = [
     "sellos": [
       "libre-disruptores"
     ],
-    "imagenes": [],
+    "imagenes": [
+      "/assets/img/productos/mini-desodorante-wild.webp"
+    ],
+    "color": "rosa"
+  },
+  {
+    "id": "kit-para-empezar",
+    "nombre": "Para empezar",
+    "marca": "Kit Nuwa",
+    "categoria": "kits",
+    "ninos": false,
+    "precio": 173700,
+    "precioRegular": 193000,
+    "descripcion": "Incluye crema de dientes, desodorante, jabón en barra y crema de manos.",
+    "caracteristicas": [],
+    "opciones": null,
+    "sellos": [
+      "libre-disruptores"
+    ],
+    "kit": {
+      "contenido": [
+        {
+          "nombre": "Crema de dientes",
+          "precio": 38000,
+          "categoria": "dental"
+        },
+        {
+          "nombre": "Desodorante",
+          "precio": 40000,
+          "categoria": "cuerpo"
+        },
+        {
+          "nombre": "Jabón en barra",
+          "precio": 50000,
+          "categoria": "cuerpo"
+        },
+        {
+          "nombre": "Crema de manos",
+          "precio": 65000,
+          "categoria": "manos"
+        }
+      ]
+    },
+    "imagenes": [
+      "/assets/img/productos/kit-para-empezar.webp"
+    ],
+    "color": "verde"
+  },
+  {
+    "id": "kit-esenciales-de-viaje",
+    "nombre": "Esenciales de viaje",
+    "marca": "Kit Nuwa",
+    "categoria": "kits",
+    "ninos": false,
+    "precio": 81000,
+    "precioRegular": 90000,
+    "descripcion": "Incluye mini desodorante, jabón líquido pequeño y bálsamo labial.",
+    "caracteristicas": [],
+    "opciones": null,
+    "sellos": [
+      "libre-disruptores"
+    ],
+    "kit": {
+      "contenido": [
+        {
+          "nombre": "Mini desodorante",
+          "precio": 30000,
+          "categoria": "cuerpo"
+        },
+        {
+          "nombre": "Jabón líquido pequeño",
+          "precio": 30000,
+          "categoria": "cuerpo"
+        },
+        {
+          "nombre": "Bálsamo labial",
+          "precio": 30000,
+          "categoria": "labios"
+        }
+      ]
+    },
+    "imagenes": [
+      "/assets/img/productos/kit-esenciales-de-viaje.webp"
+    ],
+    "color": "arena"
+  },
+  {
+    "id": "kit-para-la-cartera",
+    "nombre": "Para la cartera",
+    "marca": "Kit Nuwa",
+    "categoria": "kits",
+    "ninos": false,
+    "precio": 54000,
+    "precioRegular": 60000,
+    "descripcion": "Incluye mini desodorante y jabón líquido pequeño.",
+    "caracteristicas": [],
+    "opciones": null,
+    "sellos": [
+      "libre-disruptores"
+    ],
+    "kit": {
+      "contenido": [
+        {
+          "nombre": "Mini desodorante",
+          "precio": 30000,
+          "categoria": "cuerpo"
+        },
+        {
+          "nombre": "Jabón líquido pequeño",
+          "precio": 30000,
+          "categoria": "cuerpo"
+        }
+      ]
+    },
+    "imagenes": [
+      "/assets/img/productos/kit-para-la-cartera.webp"
+    ],
     "color": "rosa"
   }
 ];

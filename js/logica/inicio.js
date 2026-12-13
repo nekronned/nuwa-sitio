@@ -1,4 +1,4 @@
-// Inicio: carrusel con todo el portafolio.
+// Inicio: carrusel con el portafolio y sección de kits.
 import { obtenerCatalogo } from '../servicios/api.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
@@ -6,12 +6,14 @@ import { observarReveal } from './ui.js';
 const carrusel = document.getElementById('carrusel');
 const { productos, categorias } = await obtenerCatalogo();
 
-productos.forEach((p, i) => {
+// Carrusel: productos sueltos. Los kits tienen su propia sección.
+productos.filter((p) => !p.kit).forEach((p, i) => {
   const t = tarjetaProducto(p, categorias, i);
   t.classList.add('snap-start', 'is-revealed'); // en el carrusel se muestran de una vez
   t.style.transitionDelay = '';
   carrusel.append(t);
 });
+document.getElementById('kits-lista')?.append(...productos.filter((p) => p.kit).map((p, i) => tarjetaProducto(p, categorias, i)));
 observarReveal(document);
 
 // Flechas del carrusel: avanzan una tarjeta

@@ -62,7 +62,20 @@ function pintar() {
   const { total, pendientes } = totales();
   document.getElementById('carrito-total').textContent = formatoPrecio(total);
   document.getElementById('carrito-pendiente').hidden = !pendientes;
+
+  // Envío gratis desde cierto valor (ciudades principales)
+  const falta = Math.max(0, envioGratisDesde - total);
+  document.getElementById('envio-texto').textContent = falta
+    ? `Te faltan ${formatoPrecio(falta)} para el envío gratis en ciudades principales.`
+    : '¡Tu pedido tiene envío gratis en ciudades principales!';
+  document.getElementById('envio-barra').style.transform = `scaleX(${Math.min(1, total / envioGratisDesde)})`;
 }
+
+let envioGratisDesde = 250000;
+obtenerConfig().then((c) => {
+  envioGratisDesde = c.envioGratisDesde ?? envioGratisDesde;
+  pintar();
+});
 
 /** Texto del pedido tal como llega a WhatsApp: cambia según lo que haya en el carrito. */
 export function mensajePedido(items) {
