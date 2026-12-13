@@ -1,6 +1,6 @@
 // Ficha de producto: lee ?id=, rellena la vista y maneja las variantes (tamaño, aroma).
 import { obtenerProducto, obtenerCatalogo } from '../servicios/api.js';
-import { clonar, rellenar, formatoPrecio, nombreCategoria, nombrePedido, opcionesFijas } from './util.js';
+import { clonar, rellenar, formatoPrecio, nombreCategoria, nombrePedido, opcionesFijas, miniatura, rebaja, textoDescuento } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
 import { agregar } from '../servicios/carrito.js';
@@ -39,7 +39,7 @@ if (!datos) {
   const miniaturas = $('miniaturas');
   if (p.imagenes.length > 1) {
     p.imagenes.forEach((src, i) => {
-      const b = clonar('plantilla-miniatura', { imagen: src, alt: `${p.nombre}, vista ${i + 1}` });
+      const b = clonar('plantilla-miniatura', { imagen: miniatura(src), alt: `${p.nombre}, vista ${i + 1}` });
       b.setAttribute('aria-pressed', String(i === 0));
       b.addEventListener('click', () => {
         $('imagen-principal').src = src;
@@ -70,10 +70,8 @@ if (!datos) {
   }
 
   let cantidad = 1;
-  const precioActual = () => {
-    const conPrecio = Object.values(eleccion).find((v) => v.precio != null);
-    return conPrecio ? conPrecio.precio : p.precio;
-  };
+  const valorConPrecio = () => Object.values(eleccion).find((v) => v.precio != null);
+  const precioActual = () => valorConPrecio()?.precio ?? p.precio;
 
   function actualizarCompra() {
     const valor = precioActual();
@@ -81,9 +79,15 @@ if (!datos) {
     $('moneda').hidden = valor == null;
     $('cantidad').textContent = cantidad;
     $('barra-precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
-    if (p.precioRegular) {
-      $('precio-antes').textContent = formatoPrecio(p.precioRegular * cantidad);
-      $('ahorro').textContent = `Ahorras ${formatoPrecio((p.precioRegular - p.precio) * cantidad)}`;
+    // Descuento: porcentaje junto al precio y, debajo, el precio de antes y cuánto se ahorra
+    const { antes, porcentaje } = rebaja(p, valorConPrecio());
+    $('descuento').textContent = textoDescuento(porcentaje);
+    $('descuento').hidden = !porcentaje;
+    $('antes').hidden = !porcentaje;
+    $('barra-descuento').textContent = textoDescuento(porcentaje);
+    if (porcentaje) {
+      $('precio-antes').textContent = formatoPrecio(antes * cantidad);
+      $('ahorro').textContent = `ahorras ${formatoPrecio((antes - valor) * cantidad)}`;
     }
   }
 
@@ -104,8 +108,6 @@ if (!datos) {
   // Kits: mensaje, precio por separado y contenido
   if (p.kit) {
     $('kit-sorpresa').hidden = false;
-    $('precio-antes').hidden = false;
-    $('ahorro').hidden = false;
     $('kit-contenido').hidden = false;
     $('kit-lista').replaceChildren(...p.kit.contenido.map((c) =>
       clonar('plantilla-contenido', { nombre: c.nombre, precio: formatoPrecio(c.precio), url: `/productos?categoria=${c.categoria}` })));
@@ -156,7 +158,14 @@ if (!datos) {
   if (mismos >= 2) $('rel-cat').textContent = nombreCategoria(categorias, p.categoria).toLowerCase();
   else $('rel-titulo').innerHTML = 'También te <em class="text-terracota">puede gustar</em>';
   $('rel-enlace').href = `/productos?categoria=${p.categoria}`;
-  const cont = $('relacionados');
-  relacionados.forEach((x, i) => cont.append(tarjetaProducto(x, categorias, i)));
-  observarReveal(document);
+  // Van al final de la página: se pintan cuando termina la foto principal para no quitarle velocidad
+  const pintarRelacionados = () => {
+    $('relacionados').replaceChildren(...relacionados.map((x) => tarjetaProducto(x, categorias, 99)));
+    observarReveal(document);
+  };
+  const foto = $('imagen-principal');
+  if (foto?.src && !foto.complete) {
+    foto.addEventListener('load', pintarRelacionados, { once: true });
+    foto.addEventListener('error', pintarRelacionados, { once: true });
+  } else pintarRelacionados();
 }

@@ -1,7 +1,7 @@
 // Panel del carrito: lista, cantidades, total y salida a WhatsApp con el pedido escrito.
 import { obtenerItems, cambiarCantidad, quitar, contar, totales } from '../servicios/carrito.js';
 import { obtenerConfig } from '../servicios/api.js';
-import { clonar, formatoPrecio, enlaceWhatsapp } from './util.js';
+import { clonar, formatoPrecio, enlaceWhatsapp, miniatura } from './util.js';
 
 const panel = document.getElementById('carrito');
 const lista = document.getElementById('carrito-lista');
@@ -50,7 +50,7 @@ function pintar() {
       detalle: detalleOpciones(item.opciones),
       cantidad: item.cantidad,
       precio: item.precio == null ? 'Por confirmar' : formatoPrecio(item.precio * item.cantidad),
-      imagen: item.imagen || '/assets/img/recursos/piedras.png',
+      imagen: miniatura(item.imagen) || '/assets/img/recursos/piedras.png',
       url: `/producto?id=${item.id}`,
     });
     nodo.querySelector('[data-menos]').addEventListener('click', () => cambiarCantidad(item.clave, item.cantidad - 1));

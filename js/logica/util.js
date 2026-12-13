@@ -45,3 +45,29 @@ export const nombrePedido = (p) => (p.kit ? `Kit ${p.nombre}` : p.nombre);
 /** Opciones fijas que acompañan al producto en el pedido: el contenido de un kit. */
 export const opcionesFijas = (p) =>
   p.kit ? { Incluye: enumerar(p.kit.contenido.map((c) => c.nombre.toLowerCase())) } : {};
+
+/** Versión liviana (600 px) de una foto de producto, para tarjetas, carrito y miniaturas. */
+export const miniatura = (src) => (src ? src.replace(/\.webp$/, '-600.webp') : src);
+
+/**
+ * Descuento del producto o de la variante elegida. precioRegular es el precio antes del descuento:
+ * basta con ponerlo en el catálogo para que salgan el porcentaje y el lugar de destacado.
+ */
+export function rebaja(p, valor) {
+  const [antes, ahora] = valor?.precio != null ? [valor.precioRegular, valor.precio] : [p.precioRegular, p.precio];
+  const porcentaje = antes > ahora && ahora > 0 ? Math.round((1 - ahora / antes) * 100) : 0;
+  return { antes: porcentaje ? antes : null, porcentaje };
+}
+
+/** El mayor descuento entre el producto y sus variantes. */
+export const mayorDescuento = (p) =>
+  Math.max(rebaja(p).porcentaje, ...(p.opciones || []).flatMap((o) => o.valores.map((v) => rebaja(p, v).porcentaje)));
+
+/** "-10 %" para mostrar junto al precio. */
+export const textoDescuento = (porcentaje) => (porcentaje ? `-${porcentaje}\u00a0%` : '');
+
+/** Los productos en descuento van primero (destacados); el resto conserva su orden. */
+export const destacadosPrimero = (lista) => [
+  ...lista.filter((p) => mayorDescuento(p) > 0),
+  ...lista.filter((p) => !mayorDescuento(p)),
+];

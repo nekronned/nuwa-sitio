@@ -1,6 +1,6 @@
 // Catálogo: filtros por categoría (kits incluidos) y "para niños", búsqueda y miga "Productos / Categoría".
 import { obtenerCatalogo } from '../servicios/api.js';
-import { clonar, nombreCategoria } from './util.js';
+import { clonar, nombreCategoria, destacadosPrimero } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
 
@@ -46,7 +46,7 @@ function pintar() {
     if (activo) b.scrollIntoView({ block: 'nearest', inline: 'center' });
   });
   const texto = normalizar(estado.texto);
-  const lista = productos.filter((p) => {
+  const lista = destacadosPrimero(productos).filter((p) => {
     if (estado.categoria === 'ninos' && !p.ninos) return false;
     if (!['todas', 'ninos'].includes(estado.categoria) && p.categoria !== estado.categoria) return false;
     if (!texto) return true;

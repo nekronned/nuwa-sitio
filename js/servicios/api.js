@@ -1,5 +1,14 @@
-// Acceso a datos: llama a las funciones de /api y, si no están disponibles
-// (por ejemplo al abrir el sitio sin servidor), usa los módulos de /data.
+// Acceso a datos. El catálogo y la configuración vienen dentro de la página (<script id="datos">),
+// así los productos se pintan sin esperar a la red. Si no están, se piden a /api y,
+// como último recurso (sitio abierto sin servidor), se leen los módulos de /data.
+
+const embebidos = (() => {
+  try {
+    return JSON.parse(document.getElementById('datos')?.textContent || 'null');
+  } catch {
+    return null;
+  }
+})();
 
 async function pedir(url) {
   const r = await fetch(url, { headers: { Accept: 'application/json' } });
@@ -15,33 +24,29 @@ async function datosLocales() {
   return { productos, categorias, sellos, config };
 }
 
+let catalogoCache;
 export async function obtenerCatalogo() {
+  if (embebidos?.catalogo) return embebidos.catalogo;
+  if (catalogoCache) return catalogoCache;
   try {
-    return await pedir('/api/productos');
+    catalogoCache = await pedir('/api/productos');
   } catch {
     const { productos, categorias, sellos } = await datosLocales();
-    return { productos, categorias, sellos };
+    catalogoCache = { productos, categorias, sellos };
   }
+  return catalogoCache;
 }
 
 export async function obtenerProducto(id) {
-  try {
-    return await pedir(`/api/productos?id=${encodeURIComponent(id)}`);
-  } catch {
-    const { productos, categorias, sellos } = await datosLocales();
-    const producto = productos.find((p) => p.id === id);
-    return producto ? { producto, categorias, sellos } : null;
-  }
+  const { productos, categorias, sellos } = await obtenerCatalogo();
+  const producto = productos.find((p) => p.id === id);
+  return producto ? { producto, categorias, sellos } : null;
 }
 
 let configCache;
 export async function obtenerConfig() {
-  if (configCache) return configCache;
-  try {
-    configCache = await pedir('/api/config');
-  } catch {
-    configCache = (await datosLocales()).config;
-  }
+  if (embebidos?.config) return embebidos.config;
+  configCache ||= pedir('/api/config').catch(async () => (await datosLocales()).config);
   return configCache;
 }
 
