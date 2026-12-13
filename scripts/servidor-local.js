@@ -16,6 +16,9 @@ async function api(req, res, url) {
   req.query = Object.fromEntries(url.searchParams);
   req.body = cuerpo ? JSON.parse(cuerpo) : {};
   res.status = (c) => ((res.statusCode = c), res);
+  // Como en Vercel: s-maxage y stale-while-revalidate son para su red; el navegador recibe max-age=0
+  const poner = res.setHeader.bind(res);
+  res.setHeader = (k, v) => poner(k, k.toLowerCase() === 'cache-control' && /s-maxage/.test(v) ? 'public, max-age=0, must-revalidate' : v);
   res.json = (d) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(d)); };
   return handler(req, res);
 }

@@ -1,6 +1,6 @@
 // Panel del carrito: lista, cantidades, total y salida a WhatsApp con el pedido escrito.
-import { obtenerItems, cambiarCantidad, quitar, contar, totales } from '../servicios/carrito.js';
-import { obtenerConfig } from '../servicios/api.js';
+import { obtenerItems, cambiarCantidad, quitar, contar, totales, actualizarPrecios } from '../servicios/carrito.js';
+import { obtenerConfig, catalogoEnVivo } from '../servicios/api.js';
 import { clonar, formatoPrecio, enlaceWhatsapp, miniatura } from './util.js';
 
 const panel = document.getElementById('carrito');
@@ -125,3 +125,6 @@ export function avisar(texto) {
 
 window.addEventListener('carrito', pintar);
 pintar();
+
+// Si hay productos en el pedido, sus precios se ponen al día con el catálogo de Supabase
+if (obtenerItems().length) catalogoEnVivo().then((c) => c && actualizarPrecios(c));

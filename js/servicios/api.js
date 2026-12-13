@@ -1,6 +1,7 @@
-// Acceso a datos. El catálogo y la configuración vienen dentro de la página (<script id="datos">),
-// así los productos se pintan sin esperar a la red. Si no están, se piden a /api y,
-// como último recurso (sitio abierto sin servidor), se leen los módulos de /data.
+// Acceso a datos.
+// El catálogo se edita en Supabase y llega por /api/productos. Para no hacer esperar a nadie, cada página
+// trae una copia dentro (<script id="datos">) y este navegador guarda la última versión que recibió.
+// Se usa la más reciente que esté a mano: la de /api si llega en un instante, la guardada o la de la página.
 
 const embebidos = (() => {
   try {
@@ -10,10 +11,20 @@ const embebidos = (() => {
   }
 })();
 
-async function pedir(url) {
-  const r = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!r.ok) throw new Error(`${url} respondió ${r.status}`);
-  return r.json();
+const CLAVE_CACHE = 'nuwa-catalogo';
+const ESPERA_MAXIMA = 250; // ms que se espera al catálogo en vivo antes de pintar con la copia
+
+function leerCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CLAVE_CACHE));
+    return Array.isArray(c?.productos) ? c : null;
+  } catch {
+    return null;
+  }
+}
+
+function guardarCache(catalogo) {
+  try { localStorage.setItem(CLAVE_CACHE, JSON.stringify(catalogo)); } catch { /* modo privado */ }
 }
 
 async function datosLocales() {
@@ -24,17 +35,38 @@ async function datosLocales() {
   return { productos, categorias, sellos, config };
 }
 
-let catalogoCache;
-export async function obtenerCatalogo() {
-  if (embebidos?.catalogo) return embebidos.catalogo;
-  if (catalogoCache) return catalogoCache;
-  try {
-    catalogoCache = await pedir('/api/productos');
-  } catch {
-    const { productos, categorias, sellos } = await datosLocales();
-    catalogoCache = { productos, categorias, sellos };
-  }
-  return catalogoCache;
+let enVivo;
+/**
+ * Catálogo en vivo desde Supabase (vía /api/productos). Se pide una sola vez por página: las páginas
+ * de productos lo empiezan a pedir desde el <head> (link rel="preload"). null si no hay red o
+ * si el servidor tuvo que usar su copia de respaldo.
+ */
+export function catalogoEnVivo() {
+  enVivo ||= fetch('/api/productos')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((c) => {
+      if (c?.origen !== 'supabase') return null;
+      if ((c.leido || 0) >= (leerCache()?.leido || 0)) guardarCache(c);
+      return c;
+    })
+    .catch(() => null);
+  return enVivo;
+}
+
+const esperar = (ms) => new Promise((listo) => setTimeout(listo, ms));
+
+let catalogo;
+/** El catálogo más reciente que esté a mano; todos los módulos de la página reciben el mismo. */
+export function obtenerCatalogo() {
+  catalogo ||= (async () => {
+    const vivo = await Promise.race([catalogoEnVivo(), esperar(ESPERA_MAXIMA)]);
+    const copia = embebidos?.catalogo && { ...embebidos.catalogo, leido: embebidos.generado || 0 };
+    const candidatos = [vivo, leerCache(), copia].filter(Boolean);
+    if (candidatos.length) return candidatos.reduce((a, b) => ((b.leido || 0) > (a.leido || 0) ? b : a));
+    // Sin copia a mano (página abierta sin datos): se espera al servidor o se leen los módulos de /data
+    return (await catalogoEnVivo()) || (await datosLocales());
+  })();
+  return catalogo;
 }
 
 export async function obtenerProducto(id) {
@@ -42,6 +74,12 @@ export async function obtenerProducto(id) {
   const producto = productos.find((p) => p.id === id);
   return producto ? { producto, categorias, sellos } : null;
 }
+
+const pedir = async (url) => {
+  const r = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!r.ok) throw new Error(`${url} respondió ${r.status}`);
+  return r.json();
+};
 
 let configCache;
 export async function obtenerConfig() {

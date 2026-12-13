@@ -1,6 +1,7 @@
-// Catálogo Nuwa: fuente única de datos.
+// Catálogo Nuwa: COPIA DE RESPALDO.
+// Los precios, descuentos y productos se editan en Supabase (proyecto «nuwa», tablas productos,
+// variantes, kit_contenido y categorias). Esta copia solo se usa si Supabase no responde.
 // Basado en "Breves descripciones_Productos Nuwa.docx" y en la revisión del 11.12.2026 (kits, sabores, fotos).
-// Se edita a mano: este archivo es la fuente de verdad del catálogo.
 // precio en pesos colombianos; null = "Consultar precio".
 // opciones: variantes que elige el cliente (tamaño, aroma, sabor). Si un valor trae precio, reemplaza al precio base.
 // kit: { contenido: [{ nombre, precio, categoria }] }. precioRegular = suma de los productos por separado.

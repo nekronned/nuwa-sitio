@@ -58,3 +58,20 @@ export const totales = () => ({
   total: items.reduce((suma, i) => suma + (i.precio ?? 0) * i.cantidad, 0),
   pendientes: items.some((i) => i.precio == null),
 });
+
+/** Pone al día los precios del pedido con el catálogo vigente (por si cambió un precio o un descuento). */
+export function actualizarPrecios({ productos }) {
+  let cambio = false;
+  for (const item of items) {
+    const p = productos.find((x) => x.id === item.id);
+    if (!p) continue;
+    const variante = (p.opciones || []).flatMap((o) =>
+      o.valores.filter((v) => v.precio != null && item.opciones?.[o.nombre] === v.etiqueta))[0];
+    const precio = variante?.precio ?? p.precio ?? null;
+    if (precio !== item.precio) {
+      item.precio = precio;
+      cambio = true;
+    }
+  }
+  if (cambio) guardar();
+}
