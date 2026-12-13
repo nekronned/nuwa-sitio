@@ -1,5 +1,6 @@
 {
   "buildCommand": "node scripts/datos-en-vivo.mjs",
+  "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
