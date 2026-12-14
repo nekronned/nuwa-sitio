@@ -13,6 +13,7 @@ const embebidos = (() => {
 
 const CLAVE_CACHE = 'nuwa-catalogo';
 const ESPERA_MAXIMA = 250; // ms que se espera al catálogo en vivo antes de pintar con la copia
+const VIGENCIA = 5 * 60 * 1000; // una copia recibida hace menos de esto se usa sin esperar (vienes navegando el sitio)
 
 function leerCache() {
   try {
@@ -46,7 +47,7 @@ export function catalogoEnVivo() {
     .then((r) => (r.ok ? r.json() : null))
     .then((c) => {
       if (c?.origen !== 'supabase') return null;
-      if ((c.leido || 0) >= (leerCache()?.leido || 0)) guardarCache(c);
+      if ((c.leido || 0) >= (leerCache()?.leido || 0)) guardarCache({ ...c, recibido: Date.now() });
       return c;
     })
     .catch(() => null);
@@ -59,9 +60,13 @@ let catalogo;
 /** El catálogo más reciente que esté a mano; todos los módulos de la página reciben el mismo. */
 export function obtenerCatalogo() {
   catalogo ||= (async () => {
-    const vivo = await Promise.race([catalogoEnVivo(), esperar(ESPERA_MAXIMA)]);
+    const guardado = leerCache();
+    // Si este navegador recibió el catálogo hace un momento (por ejemplo, venías del portafolio), se pinta de
+    // una vez con esa copia; el catálogo en vivo igual se pide y queda guardado para la próxima página.
+    const reciente = guardado && Date.now() - (guardado.recibido || 0) < VIGENCIA;
+    const vivo = reciente ? (catalogoEnVivo(), null) : await Promise.race([catalogoEnVivo(), esperar(ESPERA_MAXIMA)]);
     const copia = embebidos?.catalogo && { ...embebidos.catalogo, leido: embebidos.generado || 0 };
-    const candidatos = [vivo, leerCache(), copia].filter(Boolean);
+    const candidatos = [vivo, guardado, copia].filter(Boolean);
     if (candidatos.length) return candidatos.reduce((a, b) => ((b.leido || 0) > (a.leido || 0) ? b : a));
     // Sin copia a mano (página abierta sin datos): se espera al servidor o se leen los módulos de /data
     return (await catalogoEnVivo()) || (await datosLocales());

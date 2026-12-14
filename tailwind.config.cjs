@@ -6,6 +6,8 @@ const c = (nombre) => `rgb(var(--c-${nombre}) / <alpha-value>)`;
 
 module.exports = {
   content: ['./*.html', './js/**/*.js'],
+  // En celular el «hover» queda pegado después de tocar: los efectos de hover solo donde hay mouse
+  future: { hoverOnlyWhenSupported: true },
   darkMode: 'class', // el sitio usa solo los colores del manual, sin modo oscuro
   theme: {
     extend: {
@@ -39,6 +41,8 @@ module.exports = {
         trazo: { from: { strokeDashoffset: '1' }, to: { strokeDashoffset: '0' } },
         girar: { to: { transform: 'rotate(360deg)' } },
         aparecer: { from: { opacity: '0', transform: 'translateY(6px) scale(.96)' }, to: { opacity: '1', transform: 'none' } },
+        // Luz de color detrás del carrusel de vidrio
+        deriva: { from: { transform: 'translate3d(-7%,-5%,0) scale(1)' }, to: { transform: 'translate3d(8%,7%,0) scale(1.14)' } },
       },
       animation: {
         trazo: 'trazo 1.6s ease-out forwards',

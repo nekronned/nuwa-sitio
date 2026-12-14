@@ -32,13 +32,18 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && cerrarCarrito(
 
 const detalleOpciones = (opciones) => Object.entries(opciones).map(([k, v]) => `${k}: ${v}`).join(' · ');
 
+let cuentaAnterior = null;
 function pintar() {
   const items = obtenerItems();
   const cantidad = contar();
 
+  // El número de la bolsa salta un poco cuando entra algo al pedido
+  const salta = cuentaAnterior != null && cantidad > cuentaAnterior && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  cuentaAnterior = cantidad;
   document.querySelectorAll('[data-carrito-cuenta]').forEach((el) => {
     el.textContent = cantidad;
     el.hidden = cantidad === 0;
+    if (salta) el.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.45)' }, { transform: 'scale(1)' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
   });
   panel.toggleAttribute('data-vacio', items.length === 0);
   document.getElementById('carrito-resumen').textContent =

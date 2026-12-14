@@ -3,13 +3,26 @@ import { obtenerProducto, obtenerCatalogo } from '../servicios/api.js';
 import { clonar, rellenar, formatoPrecio, nombreCategoria, nombrePedido, opcionesFijas, miniatura, rebaja, textoDescuento } from './util.js';
 import { tarjetaProducto } from './tarjetas.js';
 import { observarReveal } from './ui.js';
-import { agregar } from '../servicios/carrito.js';
-import { avisar } from './carrito.js';
+import { enlazarCompra } from './compra.js';
 
 const id = new URLSearchParams(location.search).get('id');
 const ficha = document.getElementById('ficha');
 const noEncontrado = document.getElementById('no-encontrado');
 const $ = (sel) => document.getElementById(sel);
+
+/**
+ * Foto principal sin espera: primero la versión de 600 px (la tarjeta del catálogo ya la dejó en caché)
+ * y, cuando la grande está decodificada, se cambia en el mismo cuadro, sin parpadeo ni salto.
+ */
+function mostrarFoto(src) {
+  const img = $('imagen-principal');
+  img.dataset.grande = src;
+  const grande = new Image();
+  grande.src = src;
+  if (grande.complete && grande.naturalWidth) return (img.src = src); // ya estaba en caché
+  img.src = miniatura(src);
+  grande.decode().then(() => img.dataset.grande === src && (img.src = src), () => {});
+}
 
 const datos = id ? await obtenerProducto(id) : null;
 
@@ -24,7 +37,6 @@ if (!datos) {
     marca: p.marca,
     descripcion: p.descripcion,
     categoria: nombreCategoria(categorias, p.categoria),
-    imagen: p.imagenes[0],
     alt: p.nombre,
     urlCategoria: `/productos?categoria=${p.categoria}`,
   });
@@ -34,6 +46,7 @@ if (!datos) {
   ficha.dataset.foto = p.imagenes.length ? 'si' : 'no';
 
   if (!p.imagenes.length) $('imagen-principal').remove();
+  else mostrarFoto(p.imagenes[0]);
 
   // Galería
   const miniaturas = $('miniaturas');
@@ -42,7 +55,7 @@ if (!datos) {
       const b = clonar('plantilla-miniatura', { imagen: miniatura(src), alt: `${p.nombre}, vista ${i + 1}` });
       b.setAttribute('aria-pressed', String(i === 0));
       b.addEventListener('click', () => {
-        $('imagen-principal').src = src;
+        mostrarFoto(src);
         miniaturas.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       });
       miniaturas.append(b);
@@ -62,6 +75,7 @@ if (!datos) {
         eleccion[op.nombre] = v;
         botones.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         actualizarCompra();
+        repintarCompra.forEach((f) => f());
       });
       botones.append(b);
     });
@@ -69,16 +83,14 @@ if (!datos) {
     contOpciones.append(grupo);
   }
 
-  let cantidad = 1;
   const valorConPrecio = () => Object.values(eleccion).find((v) => v.precio != null);
   const precioActual = () => valorConPrecio()?.precio ?? p.precio;
 
   function actualizarCompra() {
     const valor = precioActual();
-    $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
+    $('precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor);
     $('moneda').hidden = valor == null;
-    $('cantidad').textContent = cantidad;
-    $('barra-precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor * cantidad);
+    $('barra-precio').textContent = valor == null ? 'A consultar' : formatoPrecio(valor);
     // Descuento: porcentaje junto al precio y, debajo, el precio de antes y cuánto se ahorra
     const { antes, porcentaje } = rebaja(p, valorConPrecio());
     $('descuento').textContent = textoDescuento(porcentaje);
@@ -86,25 +98,30 @@ if (!datos) {
     $('antes').hidden = !porcentaje;
     $('barra-descuento').textContent = textoDescuento(porcentaje);
     if (porcentaje) {
-      $('precio-antes').textContent = formatoPrecio(antes * cantidad);
-      $('ahorro').textContent = `ahorras ${formatoPrecio((antes - valor) * cantidad)}`;
+      $('precio-antes').textContent = formatoPrecio(antes);
+      $('ahorro').textContent = `ahorras ${formatoPrecio(antes - valor)}`;
     }
   }
 
-  document.querySelectorAll('[data-cantidad]').forEach((b) =>
-    b.addEventListener('click', () => {
-      cantidad = Math.min(99, Math.max(1, cantidad + Number(b.dataset.cantidad)));
-      actualizarCompra();
-    })
-  );
-
-  $('agregar').addEventListener('click', () => {
-    const opciones = Object.fromEntries(Object.entries(eleccion).map(([k, v]) => [k, v.etiqueta]));
-    agregar({ id: p.id, nombre: nombrePedido(p), imagen: p.imagenes[0], precio: precioActual(), opciones: { ...opcionesFijas(p), ...opciones } }, cantidad);
-    avisar(`${cantidad > 1 ? `${cantidad} × ` : ''}${nombrePedido(p)} quedó en tu pedido`);
-    cantidad = 1;
-    actualizarCompra();
+  // Lo que entra al pedido con las opciones elegidas ahora
+  const articulo = () => ({
+    id: p.id,
+    nombre: nombrePedido(p),
+    imagen: p.imagenes[0],
+    precio: precioActual(),
+    opciones: { ...opcionesFijas(p), ...Object.fromEntries(Object.entries(eleccion).map(([k, v]) => [k, v.etiqueta])) },
   });
+  // «Agregar al pedido» se vuelve el contador de unidades de esa opción; abajo, el subtotal y acceso al pedido
+  const repintarCompra = [
+    enlazarCompra($('compra'), articulo, {
+      alCambiar: (n, a) => {
+        $('en-pedido').hidden = !n;
+        $('subtotal').textContent = a.precio == null ? 'por confirmar' : formatoPrecio(a.precio * n);
+      },
+    }),
+    // En la barra de abajo (celular) no hace falta el aviso: el botón mismo cambia a contador
+    enlazarCompra($('barra-control'), articulo, { silencioso: true }),
+  ];
   // Kits: mensaje, precio por separado y contenido
   if (p.kit) {
     $('kit-sorpresa').hidden = false;
@@ -119,22 +136,12 @@ if (!datos) {
   const barra = $('barra-compra');
   document.body.append(barra); // fuera de contenedores con transform
   $('barra-nombre').textContent = nombrePedido(p);
-  let pausa = false;
   let cuadro = 0;
   const revisarBarra = () => {
     cuadro = 0;
-    barra.toggleAttribute('data-visible', !pausa && $('agregar').getBoundingClientRect().bottom < 0);
+    barra.toggleAttribute('data-visible', $('compra').getBoundingClientRect().bottom < 0);
   };
   addEventListener('scroll', () => { cuadro ||= requestAnimationFrame(revisarBarra); }, { passive: true });
-  $('barra-agregar').addEventListener('click', () => {
-    $('agregar').click();
-    pausa = true;
-    barra.removeAttribute('data-visible');
-    setTimeout(() => {
-      pausa = false;
-      revisarBarra();
-    }, 2800);
-  });
 
   // Sello Nuwa del producto
   const pintarSellos = (tipo, idEl) => {

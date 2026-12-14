@@ -24,10 +24,17 @@ window.addEventListener('storage', (e) => {
   window.dispatchEvent(new CustomEvent('carrito', { detail: items }));
 });
 
-const claveDe = (id, opciones) =>
+/** Un mismo producto con otras opciones (tamaño, aroma) es otra línea del pedido. */
+export const claveDe = (id, opciones = {}) =>
   `${id}|${Object.entries(opciones).map(([k, v]) => `${k}=${v}`).join('&')}`;
 
 export const obtenerItems = () => items;
+
+/** Unidades de una línea del pedido (0 si no está). */
+export const cantidadDe = (clave) => items.find((i) => i.clave === clave)?.cantidad ?? 0;
+
+/** Unidades de un producto sumando todas sus opciones. */
+export const cantidadProducto = (id) => items.reduce((s, i) => s + (i.id === id ? i.cantidad : 0), 0);
 
 /** Agrega un producto. opciones: { Tamaño: '473 ml', Aroma: 'Lavanda' }. precio: unitario o null. */
 export function agregar({ id, nombre, imagen = null, precio = null, opciones = {} }, cantidad = 1) {

@@ -20,13 +20,15 @@
   <link rel="apple-touch-icon" href="/assets/img/marca/apple-touch-icon.png">
   <link rel="preload" href="/assets/fuentes/instrument-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fuentes/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/estilos.css?v=1797288382">
-  <link rel="modulepreload" href="/js/logica/ui.js">
-  <link rel="modulepreload" href="/js/logica/contacto.js">
-  <link rel="modulepreload" href="/js/servicios/api.js">
-  <link rel="modulepreload" href="/js/logica/util.js">
-  <link rel="modulepreload" href="/js/logica/carrito.js">
-  <link rel="modulepreload" href="/js/servicios/carrito.js">
+  <link rel="stylesheet" href="/assets/css/estilos.css?v=1797290642">
+  <script type="importmap">{"imports":{"/js/logica/carrito.js":"/js/logica/carrito.js?v=b435e1f47f","/js/logica/catalogo.js":"/js/logica/catalogo.js?v=cd1f016fdd","/js/logica/compra.js":"/js/logica/compra.js?v=84eaea5add","/js/logica/contacto.js":"/js/logica/contacto.js?v=ea1c57a7b0","/js/logica/etiqueta.js":"/js/logica/etiqueta.js?v=9c1cddce7b","/js/logica/inicio.js":"/js/logica/inicio.js?v=ff2835847c","/js/logica/producto.js":"/js/logica/producto.js?v=57fad17ab3","/js/logica/tarjetas.js":"/js/logica/tarjetas.js?v=75a146acbe","/js/logica/ui.js":"/js/logica/ui.js?v=4e69cd440d","/js/logica/util.js":"/js/logica/util.js?v=4b595dd8c2","/js/servicios/api.js":"/js/servicios/api.js?v=3f881bdacf","/js/servicios/carrito.js":"/js/servicios/carrito.js?v=1d542bdf44"}}</script>
+  <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[target=_blank], [download], [data-sin-anticipar]"}}]},"eagerness":"moderate"}]}</script>
+  <link rel="modulepreload" href="/js/logica/ui.js?v=4e69cd440d">
+  <link rel="modulepreload" href="/js/logica/contacto.js?v=ea1c57a7b0">
+  <link rel="modulepreload" href="/js/servicios/api.js?v=3f881bdacf">
+  <link rel="modulepreload" href="/js/logica/util.js?v=4b595dd8c2">
+  <link rel="modulepreload" href="/js/logica/carrito.js?v=b435e1f47f">
+  <link rel="modulepreload" href="/js/servicios/carrito.js?v=1d542bdf44">
   <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="bg-marfil font-sans text-verde antialiased selection:bg-arcilla/40 menu-open:overflow-hidden carrito-open:overflow-hidden">
@@ -352,7 +354,6 @@
     <button type="button" data-carrito-abrir class="shrink-0 whitespace-nowrap rounded-full bg-hueso px-4 py-2 text-xs font-semibold text-bosque">Ver pedido</button>
   </div>
   <script id="datos" type="application/json">{"config":{"marca":"Nuwa","eslogan":"Cuidarte con criterio","whatsapp":"573000074883","whatsappVisible":"+57 300 0074883","mensajeWhatsapp":"Hola Nuwa, quiero conocer más sobre sus productos.","correo":"nuwaciencia@gmail.com","instagram":"https://www.instagram.com/nuwa.equilibrio/","instagramUsuario":"@nuwa.equilibrio","facebook":"https://www.facebook.com/share/14toQK8qnhG/","diasDespacho":"martes y viernes","envioGratisDesde":250000}}</script>
-  <script type="module" src="/js/logica/ui.js"></script>
-  <script type="module" src="/js/logica/contacto.js"></script>
+  <script type="module">import '/js/logica/ui.js';import '/js/logica/contacto.js';</script>
 </body>
 </html>
