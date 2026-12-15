@@ -32,6 +32,7 @@ const ponerMenu = (abierto) => {
 if (menu && innerWidth < 1024) menu.inert = true;
 botonMenu?.addEventListener('click', () => ponerMenu(!document.body.classList.contains('menu-abierto')));
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => ponerMenu(false)));
+document.querySelector('[data-menu-velo]')?.addEventListener('click', () => ponerMenu(false));
 document.addEventListener('keydown', (e) => e.key === 'Escape' && ponerMenu(false));
 
 // Aparición suave al entrar en pantalla (una sola vez por elemento)

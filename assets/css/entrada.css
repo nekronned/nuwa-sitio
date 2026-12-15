@@ -35,9 +35,13 @@
 @keyframes nuwa-salir { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes nuwa-entrar { from { opacity: 0; transform: translateY(12px); } }
 
+/* El agua del carrusel solo se anima en las tarjetas que se ven. */
+.vidrio:not([data-cerca]) .agua * { animation-play-state: paused; }
+
 /* Respeta a quien prefiere menos movimiento. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .solo-mov { display: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
