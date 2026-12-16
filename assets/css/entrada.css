@@ -29,19 +29,43 @@
 
 /* Cambio de página suave: la barra lateral queda quieta y el marcador viaja entre secciones. */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: 160ms ease-in both nuwa-salir; }
-::view-transition-new(root) { animation: 340ms cubic-bezier(.2,.7,.2,1) both nuwa-entrar; }
+::view-transition-old(root) { animation: 120ms ease-in both nuwa-salir; }
+::view-transition-new(root) { animation: 280ms cubic-bezier(.2,.7,.2,1) both nuwa-entrar; }
 ::view-transition-group(marcador) { animation-duration: 420ms; animation-timing-function: cubic-bezier(.2,.7,.2,1); }
 @keyframes nuwa-salir { to { opacity: 0; transform: translateY(-8px); } }
 @keyframes nuwa-entrar { from { opacity: 0; transform: translateY(12px); } }
 
-/* El agua del carrusel solo se anima en las tarjetas que se ven. */
-.vidrio:not([data-cerca]) .agua * { animation-play-state: paused; }
+/* Escenas del carrusel: solo se mueve la de la tarjeta del centro; las de los lados quedan quietas en un cuadro.
+   Cuando el carrusel sale de la pantalla se detiene todo, fondo incluido. */
+#carrusel .escena * { animation-play-state: paused; }
+#carrusel .vidrio[data-activa] .escena * { animation-play-state: running; }
+#productos[data-quieto] * { animation-play-state: paused !important; }
+
+/* La barrita del carrusel va pegada al desplazamiento sin pasar por JavaScript (donde el navegador lo permite):
+   el riel mide lo que la pista menos el pulgar y se corre su propio ancho de punta a punta. */
+@supports (animation-timeline: --a) and (timeline-scope: --a) {
+  #productos { timeline-scope: --carrusel; }
+  #carrusel { scroll-timeline: --carrusel inline; }
+  #carrusel-riel { animation: nuwa-riel 1ms linear both; animation-timeline: --carrusel; }
+}
+@keyframes nuwa-riel { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(100%, 0, 0); } }
+
+/* La foto se corre un poco y el reflejo cruza el vidrio según dónde va cada tarjeta: lo calcula el navegador
+   con la posición de su ranura, sin JavaScript en cada cuadro. */
+@supports (animation-timeline: view()) {
+  #carrusel .ranura { view-timeline: --ranura inline; }
+  #carrusel [data-paralaje] { animation: nuwa-paralaje 1ms linear both; animation-timeline: --ranura; animation-range: cover calc(50% - 20rem) cover calc(50% + 20rem); }
+  #carrusel [data-brillo] { animation: nuwa-brillo 1ms linear both; animation-timeline: --ranura; animation-range: cover calc(50% - 20rem) cover calc(50% + 20rem); }
+}
+#carrusel .vidrio[data-lejos] :is([data-paralaje], [data-brillo]) { animation: none; }
+@keyframes nuwa-paralaje { from { transform: translate3d(-18px, 0, 0); } to { transform: translate3d(18px, 0, 0); } }
+@keyframes nuwa-brillo { from { transform: translate3d(-27%, 0, 0); } to { transform: translate3d(27%, 0, 0); } }
 
 /* Respeta a quien prefiere menos movimiento. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .solo-mov { display: none !important; }
+  #carrusel [data-paralaje], #carrusel [data-brillo] { animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

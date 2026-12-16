@@ -19,7 +19,7 @@ function alDesplazar() {
 window.addEventListener('scroll', () => {
   if (!pendiente) { pendiente = true; requestAnimationFrame(alDesplazar); }
 }, { passive: true });
-alDesplazar();
+requestAnimationFrame(alDesplazar); // en el primer cuadro: no obliga a diseñar la página antes de tiempo
 
 // Menú móvil
 const botonMenu = document.querySelector('[data-menu-boton]');

@@ -78,6 +78,116 @@ module.exports = {
         rayos: { '0%, 100%': { transform: 'skewX(-6deg) translate3d(-4%,0,0)', opacity: '.45' }, '50%': { transform: 'skewX(5deg) translate3d(4%,0,0)', opacity: '.95' } },
         // Luz que se mueve bajo la superficie
         luzagua: { '0%, 100%': { transform: 'translate3d(-14%,0,0) scale(1,.8)', opacity: '.35' }, '50%': { transform: 'translate3d(14%,5px,0) scale(1.2,1)', opacity: '.85' } },
+        // ---- Escenas del carrusel: una por producto. Todo es transform y opacity (lo mueve la tarjeta gráfica).
+        // Lluvia: el dibujo de gotas se repite cada 84 y 60 px, así que correrlo esa distancia da la vuelta sin salto
+        lluvia: { to: { transform: 'translate3d(0,84px,0)' } },
+        'lluvia-lejos': { to: { transform: 'translate3d(0,60px,0)' } },
+        // Gotas pegadas al vidrio: esperan, resbalan y se secan
+        resbala: {
+          '0%': { transform: 'translate3d(0,0,0) scale(.6)', opacity: '0' },
+          '8%, 35%': { transform: 'translate3d(0,0,0) scale(1)', opacity: '1' },
+          '85%': { transform: 'translate3d(0,64px,0) scale(.9,1.1)', opacity: '1' },
+          '100%': { transform: 'translate3d(0,72px,0) scale(.7)', opacity: '0' },
+        },
+        // Neblina que se corre entre los pinos
+        neblina: { from: { transform: 'translate3d(-14%,0,0)' }, to: { transform: 'translate3d(10%,0,0)' } },
+        // Sol que palpita, motas de luz que suben y un amanecer que sube y baja
+        late: { '0%, 100%': { transform: 'scale(1)', opacity: '.8' }, '50%': { transform: 'scale(1.1)', opacity: '1' } },
+        mota: {
+          '0%': { transform: 'translate3d(0,0,0)', opacity: '0' },
+          '20%': { opacity: '.9' },
+          '100%': { transform: 'translate3d(var(--dx,6px),-90px,0)', opacity: '0' },
+        },
+        amanece: { from: { transform: 'translate3d(0,30px,0)' }, to: { transform: 'translate3d(0,-4px,0)' } },
+        planea: {
+          '0%': { transform: 'translate3d(-30px,0,0)' },
+          '25%': { transform: 'translate3d(60px,-6px,0)' },
+          '50%': { transform: 'translate3d(150px,2px,0)' },
+          '75%': { transform: 'translate3d(240px,-5px,0)' },
+          '100%': { transform: 'translate3d(320px,0,0)' },
+        },
+        aletea: { '0%, 100%': { transform: 'scaleY(1)' }, '50%': { transform: 'scaleY(.35)' } },
+        // Brisa: ráfagas que cruzan, hojas que vuelan y pasto que se mece
+        rafaga: {
+          '0%': { transform: 'translate3d(-70%,0,0)', opacity: '0' },
+          '25%': { opacity: '.95' },
+          '75%': { opacity: '.8' },
+          '100%': { transform: 'translate3d(70%,0,0)', opacity: '0' },
+        },
+        vuela: {
+          '0%': { transform: 'translate3d(-40px,0,0) rotate(0deg)' },
+          '25%': { transform: 'translate3d(60px,-14px,0) rotate(110deg)' },
+          '50%': { transform: 'translate3d(150px,6px,0) rotate(200deg)' },
+          '75%': { transform: 'translate3d(240px,-10px,0) rotate(310deg)' },
+          '100%': { transform: 'translate3d(330px,4px,0) rotate(400deg)' },
+        },
+        mece: { '0%, 100%': { transform: 'skewX(-5deg)' }, '50%': { transform: 'skewX(6deg)' } },
+        // Fuego: brasas que respiran, llama que titila y chispas que suben
+        brasa: { '0%, 100%': { transform: 'scale(1)', opacity: '.75' }, '40%': { transform: 'scale(1.06)', opacity: '1' }, '70%': { transform: 'scale(.97)', opacity: '.82' } },
+        llama: {
+          '0%, 100%': { transform: 'scale(1,1) skewX(0deg)' },
+          '25%': { transform: 'scale(.95,1.07) skewX(-3deg)' },
+          '50%': { transform: 'scale(1.05,.94) skewX(2deg)' },
+          '75%': { transform: 'scale(.98,1.04) skewX(-1deg)' },
+        },
+        chispa: {
+          '0%': { transform: 'translate3d(0,0,0) scale(1)', opacity: '0' },
+          '10%': { opacity: '1' },
+          '100%': { transform: 'translate3d(var(--dx,6px),-150px,0) scale(.4)', opacity: '0' },
+        },
+        // Un brote que crece y abre sus hojas; una flor que se abre
+        crece: { from: { transform: 'scaleY(0)' }, to: { transform: 'scaleY(1)' } },
+        abre: { from: { transform: 'scale(0) rotate(-30deg)' }, to: { transform: 'scale(1) rotate(0deg)' } },
+        florece: { from: { transform: 'scale(0) rotate(-40deg)' }, to: { transform: 'scale(1) rotate(0deg)' } },
+        // Una hoja seca que cae despacio junto a las piedras
+        cae: {
+          '0%': { transform: 'translate3d(0,-20px,0) rotate(0deg)', opacity: '0' },
+          '10%': { opacity: '1' },
+          '50%': { transform: 'translate3d(-24px,60px,0) rotate(160deg)' },
+          '88%': { opacity: '1' },
+          '100%': { transform: 'translate3d(10px,130px,0) rotate(300deg)', opacity: '0' },
+        },
+        // Pompas de jabón que suben bailando y se revientan
+        pompa: {
+          '0%': { transform: 'translate3d(0,0,0) scale(.4)', opacity: '0' },
+          '10%': { transform: 'translate3d(2px,calc(var(--sube,-15rem)*.08),0) scale(1)', opacity: '1' },
+          '35%': { transform: 'translate3d(9px,calc(var(--sube,-15rem)*.35),0) scale(1)' },
+          '65%': { transform: 'translate3d(-8px,calc(var(--sube,-15rem)*.65),0) scale(1)' },
+          '92%': { transform: 'translate3d(4px,calc(var(--sube,-15rem)*.92),0) scale(1)', opacity: '1' },
+          '100%': { transform: 'translate3d(4px,var(--sube,-15rem),0) scale(1.35)', opacity: '0' },
+        },
+        // Pétalos que caen girando
+        petalo: {
+          '0%': { transform: 'translate3d(0,0,0) rotate(0deg)', opacity: '0' },
+          '8%': { opacity: '.95' },
+          '25%': { transform: 'translate3d(16px,140px,0) rotate(90deg)' },
+          '50%': { transform: 'translate3d(-10px,280px,0) rotate(180deg)' },
+          '75%': { transform: 'translate3d(14px,420px,0) rotate(280deg)' },
+          '92%': { opacity: '.95' },
+          '100%': { transform: 'translate3d(-4px,560px,0) rotate(360deg)', opacity: '0' },
+        },
+        arcoiris: { '0%, 100%': { opacity: '.5' }, '50%': { opacity: '.9' } },
+        // Nubes que pasan y un avión de papel
+        boya: { '0%, 100%': { transform: 'translate3d(0,0,0)' }, '50%': { transform: 'translate3d(5px,-3px,0)' } },
+        nube: { from: { transform: 'translate3d(300px,0,0)' }, to: { transform: 'translate3d(-90px,0,0)' } },
+        avion: {
+          '0%': { transform: 'translate3d(-40px,10px,0) rotate(6deg)' },
+          '25%': { transform: 'translate3d(50px,-8px,0) rotate(-8deg)' },
+          '50%': { transform: 'translate3d(140px,6px,0) rotate(8deg)' },
+          '75%': { transform: 'translate3d(230px,-10px,0) rotate(-6deg)' },
+          '100%': { transform: 'translate3d(320px,4px,0) rotate(4deg)' },
+        },
+        // Luciérnagas que pasean y titilan
+        luciernaga: {
+          '0%, 100%': { transform: 'translate3d(0,0,0)', opacity: '.2' },
+          '20%': { transform: 'translate3d(10px,-12px,0)', opacity: '1' },
+          '40%': { transform: 'translate3d(18px,-4px,0)', opacity: '.4' },
+          '60%': { transform: 'translate3d(6px,-18px,0)', opacity: '1' },
+          '80%': { transform: 'translate3d(-6px,-8px,0)', opacity: '.3' },
+        },
+        // Cascada: el chorro se repite cada 48 px; abajo, bruma
+        cascada: { to: { transform: 'translate3d(0,48px,0)' } },
+        bruma: { '0%, 100%': { transform: 'scale(.9)', opacity: '.6' }, '50%': { transform: 'scale(1.1)', opacity: '1' } },
       },
       animation: {
         trazo: 'trazo 1.6s ease-out forwards',
