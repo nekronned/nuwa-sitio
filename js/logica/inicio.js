@@ -260,7 +260,8 @@ new IntersectionObserver(([e]) => {
 let sentido = 1;
 if (!reducir && tarjetas.length > 1) {
   setInterval(() => {
-    const ocupado = encima || document.hidden || carrusel.contains(document.activeElement) || performance.now() - ultimoGesto < 9000;
+    const tapado = document.body.classList.contains('menu-abierto') || document.body.classList.contains('carrito-abierto');
+    const ocupado = tapado || encima || document.hidden || carrusel.contains(document.activeElement) || performance.now() - ultimoGesto < 9000;
     if (!visible || ocupado) return;
     if (activo + sentido < 0 || activo + sentido >= tarjetas.length) sentido = -sentido; // ida y vuelta
     irA(activo + sentido);
